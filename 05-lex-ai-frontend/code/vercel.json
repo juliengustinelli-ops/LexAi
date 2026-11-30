@@ -1,1 +1,7 @@
-{"cleanUrls": true, "trailingSlash": false}
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/microsoft-365", "destination": "/microsoft-365-azure", "permanent": true }
+  ]
+}
