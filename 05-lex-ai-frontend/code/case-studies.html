@@ -431,6 +431,10 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
 .cs-block--ih .cs-hero h2 span{color:#00c2b5}
 .cs-block--ih .metrics-note{background:rgba(0,194,181,.08);border-color:#00c2b5}
 .cs-block--ih .metrics-note strong{color:#0f172a}
+/* keeps the menu on one line on narrower screens */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1000px) { .nav-right { display: none; } .hamburger { display: flex; } }
+@media (max-width: 1280px) and (min-width: 769px) { .nav-links { gap: 1.1rem; } .nav-right { gap: 1.2rem; } .nav-links a { font-size: 0.9rem; } .nav-cta { padding: 0.55rem 1rem; font-size: 0.8rem; white-space: nowrap; } }
 </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -447,6 +451,15 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
       <li><a href="/team">Team</a></li>
       <li><a href="/services">Services</a></li>
       <li><a href="/case-studies" class="active">Case Studies</a></li>
+      <li class="nav-dropdown">
+        <a href="/microsoft-365-azure">Microsoft 365</a>
+        <div class="dropdown-menu">
+          <div class="dropdown-menu-inner">
+            <a href="/microsoft-365-azure">Outlook Agents</a>
+            <a href="/microsoft-365-crm">CRM Agents</a>
+          </div>
+        </div>
+      </li>
       <li class="nav-dropdown">
         <a>Claude Cowork</a>
         <div class="dropdown-menu">
@@ -470,6 +483,13 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
   <a href="/team" onclick="closeMobileMenu()">Team</a>
   <a href="/services" onclick="closeMobileMenu()">Services</a>
   <a href="/case-studies" onclick="closeMobileMenu()">Case Studies</a>
+  <div class="mobile-nav-group">
+    <span class="mobile-nav-group-label">Microsoft 365</span>
+    <div class="mobile-nav-group-links">
+      <a href="/microsoft-365-azure" onclick="closeMobileMenu()">Outlook Agents</a>
+      <a href="/microsoft-365-crm" onclick="closeMobileMenu()">CRM Agents</a>
+    </div>
+  </div>
   <div class="mobile-nav-group">
     <span class="mobile-nav-group-label">Claude Cowork</span>
     <div class="mobile-nav-group-links">

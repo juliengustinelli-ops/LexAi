@@ -372,6 +372,10 @@
     .image-break-overlay { padding: 2rem 1.5rem; }
     .image-break { aspect-ratio: 4/3; }
   }
+/* keeps the menu on one line on narrower screens */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1000px) { .nav-right { display: none; } .hamburger { display: flex; } }
+@media (max-width: 1280px) and (min-width: 769px) { .nav-links { gap: 1.1rem; } .nav-right { gap: 1.2rem; } .nav-links a { font-size: 0.9rem; } .nav-cta { padding: 0.55rem 1rem; font-size: 0.8rem; white-space: nowrap; } }
 </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
