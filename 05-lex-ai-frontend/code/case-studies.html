@@ -360,6 +360,22 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
   .cs-cta{padding:40px 24px}
 }
 
+/* -------- WORKFLOW DIAGRAM -------- */
+.flow{margin-top:28px}
+.flow-steps{display:flex;align-items:stretch;list-style:none}
+.flow-step{flex:1;background:#fff;border-radius:var(--radius);border-top:4px solid var(--cs-navy);box-shadow:0 2px 12px rgba(0,0,0,.06);padding:18px 12px;text-align:center;position:relative}
+.flow-step+.flow-step{margin-left:30px}
+.flow-step+.flow-step::before{content:'\2192';position:absolute;left:-30px;top:50%;transform:translateY(-50%);width:30px;font-size:20px;font-weight:700;color:var(--cs-gold)}
+.flow-step .icon{display:block;font-size:26px;margin-bottom:8px}
+.flow-step strong{display:block;font-size:13px;line-height:1.4;color:var(--cs-navy);margin-bottom:4px}
+.flow-step span.note{display:block;font-size:12px;line-height:1.5;color:var(--cs-muted)}
+.flow figcaption{font-size:12px;color:var(--cs-muted);text-align:center;margin-top:14px}
+@media(max-width:760px){
+  .flow-steps{flex-direction:column}
+  .flow-step+.flow-step{margin-left:0;margin-top:30px}
+  .flow-step+.flow-step::before{content:'\2193';left:0;top:-30px;transform:none;width:100%;line-height:30px}
+}
+
 /* -------- CLOUD BASE SOLUTIONS COLOUR OVERRIDES -------- */
 .cs-block--cbs{
   --cs-navy      :#393158;
@@ -512,15 +528,39 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
   <div class="cs-list">
     <div class="cs-list-inner">
 
+      <div class="cs-block">
+  <div class="cs-hero">
+    <span class="cs-eyebrow">Case Study &nbsp;·&nbsp; Digital Archiving</span>
+    <h2 id="email-archive" style="scroll-margin-top:104px;">175,000+ Emails Sorted, Preserved and Made Searchable</h2>
+    <p class="sub" style="max-width:700px">We took a single executive mailbox with years of accumulated mail and turned it into a managed, searchable system on Microsoft 365 and Azure.</p>
+    <div class="meta-row"><div><strong>Client</strong>A global PE firm with $700M+ in annual revenue</div><div><strong>Solution</strong>Managed Email Archive &amp; Search System</div><div><strong>Environment</strong>Microsoft 365 &amp; Azure</div></div>
+  </div>
+  <div class="stats-strip"><div class="stats-grid"><div class="stat-item"><span class="number">175K+</span><span class="label">Emails Indexed</span></div><div class="stat-item"><span class="number">~1 min</span><span class="label">Typical Copy Time</span></div><div class="stat-item"><span class="number">0</span><span class="label">Missing Files</span></div><div class="stat-item"><span class="number">Nightly</span><span class="label">Index Refresh</span></div></div></div>
+  <div class="cs-body">
+    <div class="cs-section"><h3>The Challenge</h3><p>For one executive, years of correspondence had built up in a single Outlook mailbox: a digital collection of more than 175,000 emails that nobody had arranged or described. Work conversations sat next to personal messages. With no metadata and no index, finding one item meant digging through everything.</p><p>There was also no preservation copy. Years of emails and attachments lived in a single mailbox, and more arrived every day. If the team lost access to that mailbox, it could lose access to years of correspondence.</p><div class="challenge-box"><p>The goal was to preserve the collection and make it accessible: arrange it, keep a complete digital copy, and index it so any email can be found, while limiting access to designated administrators and leaving the executive's daily work in Outlook unchanged.</p></div></div>
+    <div class="cs-section bg-light"><h3>The Solution</h3><p>We built a system that sorts new mail, finds tax documents, copies everything to OneDrive and keeps one searchable index, without changing how the executive works in Outlook.</p>
+      <figure class="flow" aria-label="How each email is copied, saved and indexed"><ol class="flow-steps"><li class="flow-step"><span class="icon" aria-hidden="true">📥</span><strong>Email arrives</strong><span class="note">It lands in the Outlook inbox</span></li><li class="flow-step"><span class="icon" aria-hidden="true">📄</span><strong>A copy is made</strong><span class="note">Usually within about a minute</span></li><li class="flow-step"><span class="icon" aria-hidden="true">☁️</span><strong>Saved to OneDrive</strong><span class="note">Stored with its attachments</span></li><li class="flow-step"><span class="icon" aria-hidden="true">🗂️</span><strong>Indexed</strong><span class="note">Added to the index by a nightly update</span></li><li class="flow-step"><span class="icon" aria-hidden="true">🔎</span><strong>Quick lookup</strong><span class="note">Search one list to find the email</span></li></ol><figcaption>The original email stays in Outlook, so the executive works the same way as before.</figcaption></figure>
+      <div class="features-grid"><div class="feature-card"><span class="icon">🤖</span><h4>Automatic Sorting</h4><p>Azure OpenAI sorts new mail, with no change to how the executive uses Outlook.</p></div><div class="feature-card"><span class="icon">🧾</span><h4>Tax Document Logging</h4><p>Tax-relevant documents are logged for the accountant, with questionable items set aside for review.</p></div><div class="feature-card"><span class="icon">🔐</span><h4>Restricted Access</h4><p>Limited to that one mailbox. Only designated administrators can open the archive.</p></div><div class="feature-card"><span class="icon">🔁</span><h4>Learns From Corrections</h4><p>When the executive moves an email to a different folder, the system learns from it.</p></div><div class="feature-card"><span class="icon">🌙</span><h4>Nightly Catch-Up</h4><p>A nightly run picks up anything the live copy missed.</p></div><div class="feature-card"><span class="icon">✅</span><h4>Completeness Check</h4><p>The copied history was checked against the original mailbox to confirm nothing was left out.</p></div></div><div class="tech-pills"><span style="font-size:12px;font-weight:600;color:var(--cs-muted);align-self:center;">Tech stack:</span><span class="tech-pill">Azure OpenAI</span><span class="tech-pill">Azure Functions</span><span class="tech-pill">Microsoft Graph</span><span class="tech-pill">OneDrive</span><span class="tech-pill">TypeScript</span></div></div>
+    <div class="cs-section"><h3>The Numbers</h3><div class="metrics-wrap"><table><thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead><tbody>
+      <tr><td>Separate copy of the mail</td><td>None</td><td>Complete copy in OneDrive</td></tr>
+      <tr><td>Work and personal mail</td><td>Mixed together</td><td>Sorted automatically</td></tr>
+      <tr><td>Tax documents</td><td>Buried in the mailbox</td><td>Logged for the accountant</td></tr>
+      <tr class="highlight-row"><td>Finding an old email</td><td>Digging through everything</td><td>Searching one index</td></tr>
+      </tbody></table></div></div>
+  </div>
+  <div class="cs-cta"><h3>Have Records Worth Preserving?</h3><p>We can organize them, copy them safely and make them searchable.</p>
+    <a class="cs-btn" href="https://calendly.com/eric-lexaib2b/30min" target="_blank" rel="noopener">Book a Call &rarr;</a></div>
+</div>
+
       <!-- ── CASE STUDY 1: INBOXHUNTER ── -->
       <div class="cs-block cs-block--ih">
 
         <div class="cs-hero">
           <span class="cs-eyebrow">Case Study &nbsp;·&nbsp; Marketing Automation</span>
-          <h2>How InboxHunter Put Newsletter Sign-Ups and Lead Generation on <span>Complete Autopilot</span> — While You Sleep</h2>
+          <h2>How InboxHunter Put Newsletter Sign-Ups and Lead Generation on <span>Complete Autopilot</span> While You Sleep</h2>
           <p class="sub">A custom-built AI desktop application that eliminated hundreds of hours of manual Meta Ads research and sparked a community of 970+ marketers running reverse outreach at scale.</p>
           <div class="meta-row">
-            <div><strong>Solution</strong>InboxHunter — AI Email Automation Software</div>
+            <div><strong>Solution</strong>InboxHunter, AI Email Automation Software</div>
             <div><strong>Community</strong>970+ Active Users</div>
             <div><strong>Platform</strong>Windows · Mac · Linux</div>
             <div><strong>Distribution</strong>Free Download via GitHub</div>
@@ -530,8 +570,8 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
         <div class="stats-strip">
           <div class="stats-grid">
             <div class="stat-item"><span class="number">970+</span><span class="label">Community Members</span></div>
-            <div class="stat-item"><span class="number">20–30%</span><span class="label">Success Rate — All Forms & Pages</span></div>
-            <div class="stat-item"><span class="number">80–100%</span><span class="label">Success Rate — Compatible Forms</span></div>
+            <div class="stat-item"><span class="number">20–30%</span><span class="label">Success Rate: All Forms & Pages</span></div>
+            <div class="stat-item"><span class="number">80–100%</span><span class="label">Success Rate: Compatible Forms</span></div>
             <div class="stat-item"><span class="number">50%+</span><span class="label">LLM Token Cost Savings</span></div>
             <div class="stat-item"><span class="number">$0</span><span class="label">Monthly Operating Cost</span></div>
             <div class="stat-item"><span class="number">6-Fig</span><span class="label">Freelance Incomes Created</span></div>
@@ -542,28 +582,28 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
 
           <div class="cs-section">
             <h3>The Challenge</h3>
-            <p>For marketers who want to use a "reverse outreach" strategy — getting on brands' email lists so you can pitch your services from a position of knowledge — the process was a manual nightmare. Open Meta Ads Library. Scroll for hours. Find brands running campaigns. Note their URLs. Visit each site. Find the signup form. Fill it out. Move to the next one. Repeat hundreds of times.</p>
-            <p>There was no way to scale it. No way to run it in the background. Every sign-up required a human sitting at a screen, clicking through forms one by one. Building a meaningful list meant sacrificing entire days to repetitive work that delivered no direct value — just access.</p>
+            <p>For marketers who want to use a "reverse outreach" strategy (getting on brands' email lists so you can pitch your services from a position of knowledge), the process was a manual nightmare. Open Meta Ads Library. Scroll for hours. Find brands running campaigns. Note their URLs. Visit each site. Find the signup form. Fill it out. Move to the next one. Repeat hundreds of times.</p>
+            <p>There was no way to scale it. No way to run it in the background. Every sign-up required a human sitting at a screen, clicking through forms one by one. Building a meaningful list meant sacrificing entire days to repetitive work that delivered no direct value, just access.</p>
             <div class="challenge-box">
-              <p>An earlier cloud-based version of the tool — built by an outsourced team — had left the project in a difficult state, with $20–30/month in operational costs and significant limitations in how users could configure and control their campaigns. LexAi came in, took over the codebase, and rebuilt it properly from the ground up as a desktop application: more powerful, more flexible, and completely free to run.</p>
+              <p>An earlier cloud-based version of the tool, built by an outsourced team, had left the project in a difficult state, with $20–30/month in operational costs and significant limitations in how users could configure and control their campaigns. LexAi came in, took over the codebase, and rebuilt it properly from the ground up as a desktop application: more powerful, more flexible, and completely free to run.</p>
             </div>
           </div>
 
           <div class="cs-section bg-light">
             <h3>The Solution</h3>
-            <p>We engineered InboxHunter as a fully custom desktop application — downloadable directly from GitHub, runs locally on your machine, and costs nothing to operate. At its core, an AI engine intelligently navigates web pages, identifies signup forms, fills them with the right data, and verifies successful submissions — all without you touching a thing.</p>
+            <p>We engineered InboxHunter as a fully custom desktop application: downloadable directly from GitHub, runs locally on your machine, and costs nothing to operate. At its core, an AI engine intelligently navigates web pages, identifies signup forms, fills them with the right data, and verifies successful submissions, all without you touching a thing.</p>
             <p>Sophisticated prompt engineering keeps LLM token consumption over 50% lower than a naive implementation, with built-in model selection so users can tune performance vs. cost to their exact needs.</p>
 
             <div class="features-grid">
               <div class="feature-card">
                 <span class="icon">🤖</span>
                 <h4>AI-Powered Form Analysis</h4>
-                <p>The LLM reads page structure, identifies signup forms — including hidden and multi-step ones — fills them intelligently, and verifies each submission with confidence scoring.</p>
+                <p>The LLM reads page structure, identifies signup forms (including hidden and multi-step ones), fills them intelligently, and verifies each submission with confidence scoring.</p>
               </div>
               <div class="feature-card">
                 <span class="icon">🎯</span>
                 <h4>20–30% Overall · 80–100% on Compatible Forms</h4>
-                <p>InboxHunter achieves a 20–30% success rate across all forms and pages — on par with doing it manually — automatically skipping sites with no opt-in form. On compatible sign-up pages, the success rate jumps to 80–100%.</p>
+                <p>InboxHunter achieves a 20–30% success rate across all forms and pages, on par with doing it manually, while automatically skipping sites with no opt-in form. On compatible sign-up pages, the success rate jumps to 80–100%.</p>
               </div>
               <div class="feature-card">
                 <span class="icon">🧠</span>
@@ -588,7 +628,7 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
               <div class="feature-card">
                 <span class="icon">✏️</span>
                 <h4>Custom Sign-up Credentials</h4>
-                <p>Change the name, email, and other details used when signing up for newsletters — giving you full control over how you appear in each brand's list.</p>
+                <p>Change the name, email, and other details used when signing up for newsletters, giving you full control over how you appear in each brand's list.</p>
               </div>
               <div class="feature-card">
                 <span class="icon">📋</span>
@@ -619,7 +659,7 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
 
           <div class="cs-section">
             <h3>The Numbers</h3>
-            <p>Moving from a cloud-based service to a locally-run desktop application didn't just cut costs — it unlocked performance, flexibility, and scale that a hosted model could never match. Sophisticated prompt engineering keeps AI costs low while maintaining high accuracy across a diverse range of signup page formats.</p>
+            <p>Moving from a cloud-based service to a locally-run desktop application didn't just cut costs. It unlocked performance, flexibility, and scale that a hosted model could never match. Sophisticated prompt engineering keeps AI costs low while maintaining high accuracy across a diverse range of signup page formats.</p>
             <div class="metrics-wrap">
               <table>
                 <thead>
@@ -628,32 +668,32 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
                 <tbody>
                   <tr><td>Monthly operating cost</td><td>$20–30</td><td>$0</td></tr>
                   <tr><td>LLM token consumption</td><td>Baseline</td><td>50%+ lower</td></tr>
-                  <tr><td>Sign-up success rate — all forms &amp; pages</td><td>Manual / ~0% automated</td><td>20–30% — same as manual</td></tr>
-                  <tr><td>Sign-up success rate — compatible forms</td><td>Manual / ~0% automated</td><td>80–100%</td></tr>
-                  <tr><td>Hours required per newsletter campaign</td><td>Many hours, manual</td><td>Near zero — runs overnight</td></tr>
-                  <tr class="highlight-row"><td>Community built around the tool</td><td>—</td><td>970+ active users</td></tr>
+                  <tr><td>Sign-up success rate: all forms &amp; pages</td><td>Manual / ~0% automated</td><td>20–30%, same as manual</td></tr>
+                  <tr><td>Sign-up success rate: compatible forms</td><td>Manual / ~0% automated</td><td>80–100%</td></tr>
+                  <tr><td>Hours required per newsletter campaign</td><td>Many hours, manual</td><td>Near zero, runs overnight</td></tr>
+                  <tr class="highlight-row"><td>Community built around the tool</td><td>N/A</td><td>970+ active users</td></tr>
                   <tr><td>Freelance income outcomes</td><td>N/A</td><td>Multiple 6-figure success stories</td></tr>
-                  <tr><td>Model flexibility</td><td>Fixed</td><td>GPT-4o, 4o-mini, Turbo — user's choice</td></tr>
+                  <tr><td>Model flexibility</td><td>Fixed</td><td>GPT-4o, 4o-mini, Turbo (user's choice)</td></tr>
                   <tr><td>Duplicate submission prevention</td><td>Manual tracking</td><td>Automatic via database</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="metrics-note">
-              <strong>On the reverse outreach model:</strong> By automating newsletter sign-ups at scale, users position themselves inside their target brands' email ecosystems — seeing exactly what those brands communicate, how they sell, and when the right moment to pitch arrives. This intelligence-first approach has directly contributed to <strong>multiple community members building 6-figure freelance marketing incomes</strong>.
+              <strong>On the reverse outreach model:</strong> By automating newsletter sign-ups at scale, users position themselves inside their target brands' email ecosystems, seeing exactly what those brands communicate, how they sell, and when the right moment to pitch arrives. This intelligence-first approach has directly contributed to <strong>multiple community members building 6-figure freelance marketing incomes</strong>.
             </div>
           </div>
 
           <div class="cs-section">
             <h3>The Results</h3>
             <ul class="results-list">
-              <li><strong>Hundreds of hours of manual research eliminated</strong> — what once took days of scrolling Meta Ads Library and filling forms by hand now runs unattended, overnight</li>
+              <li><strong>Hundreds of hours of manual research eliminated</strong>: what once took days of scrolling Meta Ads Library and filling forms by hand now runs unattended, overnight</li>
               <li><strong>970+ marketers in the community</strong> using InboxHunter to run automated lead generation and reverse outreach programs</li>
-              <li><strong>Multiple 6-figure freelance income success stories</strong> — community members who leveraged the tool to build thriving marketing businesses</li>
-              <li><strong>20–30% success rate across all forms and pages</strong> — on par with manual outreach, automatically skipping sites with no opt-in form just as a human would</li>
-              <li><strong>80–100% success rate on compatible forms</strong> — handling multi-step forms, hidden fields, CTA-triggered forms, and validation errors automatically</li>
-              <li><strong>$0 monthly operating cost</strong> — moving from cloud to a locally-run desktop app eliminated the $20–30/month overhead entirely</li>
+              <li><strong>Multiple 6-figure freelance income success stories</strong> from community members who leveraged the tool to build thriving marketing businesses</li>
+              <li><strong>20–30% success rate across all forms and pages</strong>, on par with manual outreach, automatically skipping sites with no opt-in form just as a human would</li>
+              <li><strong>80–100% success rate on compatible forms</strong>, handling multi-step forms, hidden fields, CTA-triggered forms, and validation errors automatically</li>
+              <li><strong>$0 monthly operating cost</strong>: moving from cloud to a locally-run desktop app eliminated the $20–30/month overhead entirely</li>
               <li><strong>50%+ reduction in LLM token costs</strong> through sophisticated two-phase prompt engineering and efficient model usage</li>
-              <li><strong>Full user control</strong> — choose your AI model, load your own URLs, set your credentials, and track every dollar of API spend in real time</li>
+              <li><strong>Full user control</strong>: choose your AI model, load your own URLs, set your credentials, and track every dollar of API spend in real time</li>
             </ul>
           </div>
 
@@ -670,9 +710,9 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
             <div class="quote-block">
               <span class="quote-mark">"</span>
               <blockquote>
-                <p>Getting a 20–30% success rate is amazing — that's on par with doing it manually, and exactly what we're after. It skips websites without an opt-in form exactly as we'd do manually.</p>
+                <p>Getting a 20–30% success rate is amazing. That's on par with doing it manually, and exactly what we're after. It skips websites without an opt-in form exactly as we'd do manually.</p>
                 <p>I understand and appreciate the time, energy, and resources you guys have put into this project. I sincerely appreciate you bringing on a second, more competent engineering team to see this through to completion.</p>
-                <p>Thanks for seeing this through and building something epic and useful — this is going to be a gamechanger for our clients.</p>
+                <p>Thanks for seeing this through and building something epic and useful. This is going to be a gamechanger for our clients.</p>
               </blockquote>
             </div>
           </div>
@@ -691,7 +731,7 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
 
         <div class="cs-hero">
           <span class="cs-eyebrow">Case Study &nbsp;·&nbsp; B2B Lead Generation</span>
-          <h2>How Cloud Base Solutions Went from <span>10% Qualified Leads to 90%</span> — With a Single Click</h2>
+          <h2>How Cloud Base Solutions Went from <span>10% Qualified Leads to 90%</span> With a Single Click</h2>
           <p class="sub">A custom API and Google X-ray lead generation engine, built and iterated to exact specifications, that replaced manual LinkedIn prospecting and inaccurate bought lists for good.</p>
           <div class="meta-row">
             <div><strong>Client</strong>Cloud Base Solutions</div>
@@ -715,8 +755,8 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
 
           <div class="cs-section">
             <h3>The Challenge</h3>
-            <p>Before LexAi, the sales and development team at Cloud Base Solutions were doing what most B2B businesses resort to — manually searching LinkedIn for prospective clients or purchasing lead lists. Neither was working.</p>
-            <p>Of the people on the bought lists, only about <strong>10% were actually their target audience</strong>. The rest was noise — wasted outreach, wasted time, and a sales team grinding through irrelevant contacts that would never convert.</p>
+            <p>Before LexAi, the sales and development team at Cloud Base Solutions were doing what most B2B businesses resort to: manually searching LinkedIn for prospective clients or purchasing lead lists. Neither was working.</p>
+            <p>Of the people on the bought lists, only about <strong>10% were actually their target audience</strong>. The rest was noise: wasted outreach, wasted time, and a sales team grinding through irrelevant contacts that would never convert.</p>
             <div class="challenge-box">
               <p>The criteria for the ideal client was clear. Cloud Base Solutions knew exactly who they were looking for. The problem was they had no way to automate the search against those specific criteria at scale. Every qualified lead still required a human to find it manually.</p>
             </div>
@@ -724,39 +764,39 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
 
           <div class="cs-section bg-light">
             <h3>The Solution</h3>
-            <p>LexAi built a custom lead generation engine using API technology and Google X-ray search — a technique that uses advanced search operators to surface highly specific results from LinkedIn and across the web that standard searches miss entirely.</p>
+            <p>LexAi built a custom lead generation engine using API technology and Google X-ray search, a technique that uses advanced search operators to surface highly specific results from LinkedIn and across the web that standard searches miss entirely.</p>
             <p>The system was built, tested, and iterated repeatedly until the targeting logic was dialled in to exact specifications. The result: a one-click engine that filters leads against 5–10 very specific variables and returns only the prospects that match.</p>
 
             <div class="features-grid">
               <div class="feature-card">
                 <span class="icon">🔍</span>
                 <h4>Google X-Ray Search</h4>
-                <p>Advanced search operator techniques that surface LinkedIn profiles and business pages invisible to standard searches — finding exactly who you're looking for across the open web.</p>
+                <p>Advanced search operator techniques that surface LinkedIn profiles and business pages invisible to standard searches, finding exactly who you're looking for across the open web.</p>
               </div>
               <div class="feature-card">
                 <span class="icon">⚙️</span>
                 <h4>API-Powered Automation</h4>
-                <p>Custom API integrations automate the entire prospecting workflow — from search through qualification — eliminating the need for any manual effort in the discovery phase.</p>
+                <p>Custom API integrations automate the entire prospecting workflow, from search through qualification, eliminating the need for any manual effort in the discovery phase.</p>
               </div>
               <div class="feature-card">
                 <span class="icon">🎯</span>
                 <h4>5–10 Variable Precision Targeting</h4>
-                <p>The engine filters against up to 10 very specific criteria simultaneously — matching leads to the exact ideal customer profile rather than broad demographic approximations.</p>
+                <p>The engine filters against up to 10 very specific criteria simultaneously, matching leads to the exact ideal customer profile rather than broad demographic approximations.</p>
               </div>
               <div class="feature-card">
                 <span class="icon">🖱️</span>
                 <h4>One-Click Generation</h4>
-                <p>Once built and calibrated, the entire lead generation process runs with a single click — no manual searching, no list scrubbing, no wasted outreach to unqualified contacts.</p>
+                <p>Once built and calibrated, the entire lead generation process runs with a single click, with no manual searching, no list scrubbing, no wasted outreach to unqualified contacts.</p>
               </div>
               <div class="feature-card">
                 <span class="icon">🔁</span>
                 <h4>Iterative Refinement</h4>
-                <p>The system was tested and refined in multiple iterations until output quality matched the exact specifications required — a process-driven approach to getting it right, not just getting it done.</p>
+                <p>The system was tested and refined in multiple iterations until output quality matched the exact specifications required: a process-driven approach to getting it right, not just getting it done.</p>
               </div>
               <div class="feature-card">
                 <span class="icon">📊</span>
                 <h4>Qualified-Lead Output</h4>
-                <p>Every lead returned meets the defined criteria. No sorting, no filtering after the fact — the output is the target audience, ready for outreach.</p>
+                <p>Every lead returned meets the defined criteria. No sorting, no filtering after the fact. The output is the target audience, ready for outreach.</p>
               </div>
             </div>
 
@@ -778,30 +818,30 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
                   <tr><th>Metric</th><th>Before</th><th>After</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Lead quality from bought lists</td><td>~10% target audience</td><td>—</td></tr>
-                  <tr><td>Lead quality from automated engine</td><td>—</td><td>~90% qualified</td></tr>
-                  <tr class="highlight-row"><td>Improvement in lead targeting accuracy</td><td>—</td><td>9x</td></tr>
+                  <tr><td>Lead quality from bought lists</td><td>~10% target audience</td><td>N/A</td></tr>
+                  <tr><td>Lead quality from automated engine</td><td>N/A</td><td>~90% qualified</td></tr>
+                  <tr class="highlight-row"><td>Improvement in lead targeting accuracy</td><td>N/A</td><td>9x</td></tr>
                   <tr><td>Targeting variables applied</td><td>Broad / manual</td><td>5–10 specific criteria</td></tr>
                   <tr><td>Effort required per prospecting run</td><td>Hours of manual searching</td><td>1 click</td></tr>
                   <tr><td>Reliance on inaccurate bought lists</td><td>Yes</td><td>Eliminated</td></tr>
-                  <tr><td>Manual LinkedIn prospecting required</td><td>Yes — daily</td><td>None</td></tr>
+                  <tr><td>Manual LinkedIn prospecting required</td><td>Yes, daily</td><td>None</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="metrics-note">
-              <strong>On outreach efficiency:</strong> When only 10% of your list is your target audience, 90% of your outreach effort is wasted. Flipping that ratio to 90% qualified leads doesn't just save time — it multiplies the return on every sales conversation, every follow-up, and every dollar spent on outreach.
+              <strong>On outreach efficiency:</strong> When only 10% of your list is your target audience, 90% of your outreach effort is wasted. Flipping that ratio to 90% qualified leads doesn't just save time. It multiplies the return on every sales conversation, every follow-up, and every dollar spent on outreach.
             </div>
           </div>
 
           <div class="cs-section">
             <h3>The Results</h3>
             <ul class="results-list">
-              <li><strong>90% of generated leads now match the target profile</strong> — up from 10% on bought lists, a 9x improvement in qualification accuracy</li>
-              <li><strong>Manual LinkedIn prospecting eliminated entirely</strong> — the sales team no longer spends hours searching for contacts that may not even be the right audience</li>
-              <li><strong>Bought lists abandoned</strong> — the custom engine outperforms any purchased list at a fraction of the ongoing cost</li>
-              <li><strong>One-click lead generation</strong> — the entire prospecting workflow now runs on demand, in seconds, without human intervention</li>
-              <li><strong>5–10 specific variables applied simultaneously</strong> — leads match the exact ideal customer profile, not a broad approximation of it</li>
-              <li><strong>Iterated to perfection</strong> — the system was refined until output consistently met the exact specifications required, not just close enough</li>
+              <li><strong>90% of generated leads now match the target profile</strong>, up from 10% on bought lists, a 9x improvement in qualification accuracy</li>
+              <li><strong>Manual LinkedIn prospecting eliminated entirely</strong>: the sales team no longer spends hours searching for contacts that may not even be the right audience</li>
+              <li><strong>Bought lists abandoned</strong>: the custom engine outperforms any purchased list at a fraction of the ongoing cost</li>
+              <li><strong>One-click lead generation</strong>: the entire prospecting workflow now runs on demand, in seconds, without human intervention</li>
+              <li><strong>5–10 specific variables applied simultaneously</strong>: leads match the exact ideal customer profile, not a broad approximation of it</li>
+              <li><strong>Iterated to perfection</strong>: the system was refined until output consistently met the exact specifications required, not just close enough</li>
             </ul>
           </div>
 
@@ -818,7 +858,7 @@ footer p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
             <div class="quote-block">
               <span class="quote-mark">"</span>
               <blockquote>
-                <p>Before this, our sales team was manually searching LinkedIn and buying lists — and only about 10% of those contacts were actually our target audience. We knew exactly who we were looking for, we just had no way to automate it.</p>
+                <p>Before this, our sales team was manually searching LinkedIn and buying lists, and only about 10% of those contacts were actually our target audience. We knew exactly who we were looking for, we just had no way to automate it.</p>
                 <p>LexAi used API technology and Google X-ray to build a lead generation machine to our exact specifications. They iterated again and again until the code got it just right. Now, with the click of a button, we're seeing 90% qualified leads based on 5 to 10 very specific variables.</p>
                 <p>It's completely transformed how we approach client acquisition.</p>
               </blockquote>
