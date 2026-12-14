@@ -490,6 +490,25 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
   .cta-band.has-photo p { margin:0 auto 40px; }
 }
 @media (max-width: 600px) { .pain-grid.three { grid-template-columns: 1fr; } }
+
+.hero { min-height: 0; }
+.hero-body { grid-template-columns: 1.1fr 1fr; align-items: center; padding-bottom: 56px; }
+.hero-body h1 { font-size: clamp(30px,3.2vw,42px); }
+.split { min-height: 0; }
+.split-img.art { display: flex; align-items: center; justify-content: center; padding: 48px 32px; background:
+  radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,194,181,.2), transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+  linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px, #0f1223; }
+.art-flow { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; width: 100%; max-width: 420px; margin: 0 auto; color: #fff; }
+.art-flow .node { border: 1px solid rgba(255,255,255,.18); background: #161a2e; border-radius: 10px; padding: 12px 20px; font-size: 14px; font-weight: 600; text-align: center; }
+.art-flow .node.on { background: #00c2b5; border-color: #00c2b5; }
+.art-flow small { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #00c2b5; margin: 4px 0 8px; }
+.art-flow .review { font-size: 12px; color: rgba(255,255,255,.7); border: 1px dashed rgba(0,194,181,.55); border-radius: 30px; padding: 5px 16px; }
+.art-flow > i { flex: 1; min-height: 14px; max-height: 40px; width: 2px; background: #00c2b5; }
+#security .split-content { width: 100%; }
+#security .split-inner { max-width: 1080px !important; margin: 0 auto; }
+#security .check-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px !important; }
+@media (max-width: 900px) { .hero-body, #security .check-list { grid-template-columns: 1fr; } .split-img.art { min-height: 480px; } }
 </style>
 </head>
 <body>
@@ -753,9 +772,14 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 
 <!-- ── HOW IT WORKS ──────────────────────────────────── -->
 <div class="split" id="how-it-works">
-  <div class="split-img">
-    <img src="bd-assets/process-team.jpg" alt="Two men working on computers in a bright office" style="object-position:70% center" loading="lazy" />
-    <div class="split-img-overlay"></div>
+  <div class="split-img art">
+    <div class="art-flow" aria-hidden="true">
+      <small>Discover</small><div class="node">How you track relationships today</div><i></i>
+      <div class="review">Your team reviews</div><i></i>
+      <small>Build</small><div class="node on">CRM + Microsoft 365, research and drafting</div><i></i>
+      <div class="review">Your team reviews</div><i></i>
+      <small>Refine</small><div class="node">Tuned to how your team works</div>
+    </div>
   </div>
   <div class="split-content">
     <div class="split-inner fade">
@@ -833,10 +857,6 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
       </div>
     </div>
   </div>
-  <div class="split-img" style="order:2">
-    <img src="bd-assets/approval-suits.jpg" alt="Two men in business attire reviewing charts on a laptop" style="object-position:75% center" loading="lazy" />
-    <div class="split-img-overlay"></div>
-  </div>
 </div>
 
 <!-- ── WHY LEXAI ─────────────────────────────────────── -->
@@ -854,8 +874,7 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 </section>
 
 <!-- ── CTA ───────────────────────────────────────────── -->
-<div class="cta-band has-photo">
-  <img class="cta-photo fade" src="bd-assets/contact-suits.jpg" alt="Two men in suits meeting at a table" loading="lazy" />
+<div class="cta-band">
   <div class="fade">
     <h2>Let's map your business development process.</h2>
     <p>Tell us how your team manages relationships and follow-ups today. We'll show you what can be automated and what stays with your team.</p>
