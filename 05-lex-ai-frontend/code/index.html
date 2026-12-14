@@ -376,6 +376,19 @@
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1000px) { .nav-right { display: none; } .hamburger { display: flex; } }
 @media (max-width: 1280px) and (min-width: 769px) { .nav-links { gap: 1.1rem; } .nav-right { gap: 1.2rem; } .nav-links a { font-size: 0.9rem; } .nav-cta { padding: 0.55rem 1rem; font-size: 0.8rem; white-space: nowrap; } }
+
+  .quote-band { padding: 4.5rem 2rem; text-align: center; background:
+    radial-gradient(ellipse 60% 120% at 50% 110%, rgba(0,194,181,.22), transparent 70%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px, #0f1223; }
+  .quote-band .image-break-quote { margin: 0 auto; }
+  .quote-band .image-break-quote::before { content: ''; display: block; width: 48px; height: 3px; background: #00c2b5; margin: 0 auto 1.6rem; }
+  .flow { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+  .flow span { border: 1px solid #cbd5e1; border-radius: 30px; padding: .6rem 1.4rem; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  .flow span.on { background: #00c2b5; border-color: #00c2b5; color: #fff; }
+  .flow i { flex: 1; height: 2px; background: linear-gradient(90deg, #cbd5e1, #00c2b5); }
+  .services-grid { margin-top: 3rem; }
+  @media (max-width: 700px) { .flow { flex-direction: column; } .flow i { flex: none; width: 2px; height: 24px; } }
 </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -472,12 +485,7 @@
 </section>
 
 <!-- OFFICE IMAGE BREAK -->
-<div class="image-break">
-  <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80" alt="Modern office building">
-  <div class="image-break-overlay" style="background: linear-gradient(to right, rgba(11,13,25,0.65) 0%, rgba(11,13,25,0.35) 50%, rgba(11,13,25,0.1) 100%);">
-    <p class="image-break-quote">"The businesses that move first on AI<br>will define the next decade of <em>software.</em>"</p>
-  </div>
-</div>
+<div class="quote-band"><p class="image-break-quote">"The businesses that move first on AI<br>will define the next decade of <em>software.</em>"</p></div>
 
 <!-- WHY LEXAI -->
 <section id="about" style="background:#0b0d19; padding:5rem 2rem;">
@@ -503,8 +511,8 @@
     <p class="section-body">
       Your firm's edge lies in its unique process&mdash;so why settle for a generic solution? We transform your specific operational hurdles into bespoke AI systems using a proven methodology that scales with you.
     </p>
-    <div class="section-img">
-      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80" alt="Finance professionals reviewing data">
+    <div class="flow" aria-hidden="true">
+      <span>Ambiguous problem</span><i></i><span>Working MVP</span><i></i><span class="on">Deployed solution</span>
     </div>
 
     <div class="steps-grid">
@@ -535,10 +543,6 @@
     <p class="section-body">
       Whether you're exploring AI for the first time or have a clear use case and need execution capacity, we have an engagement model for you.
     </p>
-    <div class="section-img" style="margin-top:2.5rem; margin-bottom:-0.5rem;">
-      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80" alt="Data analysis on laptop">
-    </div>
-
     <div class="services-grid">
       <div class="service-card">
         <div class="service-icon">
@@ -584,12 +588,7 @@
 </section>
 
 <!-- IMAGE BREAK -->
-<div class="image-break">
-  <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=2000&q=80" alt="Data and analysis">
-  <div class="image-break-overlay">
-    <p class="image-break-quote">"The best businesses aren't hiring more people &mdash;<br>they're making the ones they have <em>ten times faster.</em>"</p>
-  </div>
-</div>
+<div class="quote-band"><p class="image-break-quote">"The best businesses aren't hiring more people &mdash;<br>they're making the ones they have <em>ten times faster.</em>"</p></div>
 
 <!-- USE CASES -->
 <section class="section">
