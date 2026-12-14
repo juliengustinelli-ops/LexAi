@@ -148,7 +148,7 @@
     }
     .hero-bg {
       position: absolute; inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=70&fit=crop');
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); opacity: 1 !important;
       background-size: cover; background-position: center;
       opacity: 0.06;
     }
@@ -348,6 +348,14 @@
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1000px) { .nav-right { display: none; } .hamburger { display: flex; } }
 @media (max-width: 1280px) and (min-width: 769px) { .nav-links { gap: 1.1rem; } .nav-right { gap: 1.2rem; } .nav-links a { font-size: 0.9rem; } .nav-cta { padding: 0.55rem 1rem; font-size: 0.8rem; white-space: nowrap; } }
+
+    .hero { min-height: 0; padding-bottom: 72px; }
+    .hero-bg { background-size: 44px 44px !important; }
+    .token-wrap { grid-template-columns: 1fr; gap: 0; }
+    .token-wrap .section-title br { display: none; }
+    .token-wrap .section-title .gold { display: block; }
+    .waste-rows { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 800px) { .waste-rows { grid-template-columns: 1fr; } }
 </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -483,6 +491,8 @@
               <div class="waste-saved">fixable</div>
             </div>
           </div>
+          </div>
+        <div class="token-side">
           <div class="savings-highlight">
             <div>
               <div class="label">Estimated combined savings on a $20K/month Claude spend</div>
@@ -498,9 +508,6 @@
           <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;line-height:1.6;">
             <a href="https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide" target="_blank" style="color:var(--teal);text-decoration:none;">Source: Anthropic Enterprise Guide →</a>
           </p>
-        </div>
-        <div class="token-img">
-          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=75&fit=crop" alt="Finance team" />
         </div>
       </div>
     </div>

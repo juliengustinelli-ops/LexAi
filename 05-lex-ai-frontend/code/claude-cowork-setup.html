@@ -418,6 +418,27 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1000px) { .nav-right { display: none; } .hamburger { display: flex; } }
 @media (max-width: 1280px) and (min-width: 769px) { .nav-links { gap: 1.1rem; } .nav-right { gap: 1.2rem; } .nav-links a { font-size: 0.9rem; } .nav-cta { padding: 0.55rem 1rem; font-size: 0.8rem; white-space: nowrap; } }
+
+.hero { min-height: 0; }
+.hero-body { align-items: center; padding-bottom: 56px; }
+.split { min-height: 0; }
+.uc-card { flex-direction: column; }
+.uc-img { width: 100%; min-height: 0; order: 0 !important; background: #0b0d19; }
+.uc-img-content { position: relative; padding: 28px 36px; }
+.uc-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.split-img.art { display: flex; align-items: center; justify-content: center; padding: 48px 32px; background:
+  radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,194,181,.2), transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+  linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px, #0f1223; }
+.art-flow { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; width: 100%; max-width: 420px; margin: 0 auto; color: #fff; }
+.art-flow .node { border: 1px solid rgba(255,255,255,.18); background: #161a2e; border-radius: 10px; padding: 12px 20px; font-size: 14px; font-weight: 600; text-align: center; }
+.art-flow .node.on { background: #00c2b5; border-color: #00c2b5; }
+.art-flow small { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #00c2b5; margin: 4px 0 8px; }
+.art-flow > i { flex: 1; min-height: 20px; max-height: 60px; width: 2px; background: #00c2b5; }
+.split-content.solo { width: 100%; }
+.split-content.solo .split-inner { max-width: 1080px; margin: 0 auto; }
+.split-content.solo .check-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+@media (max-width: 900px) { .hero-body, .uc-content, .split-content.solo .check-list { grid-template-columns: 1fr; } .split-img.art { min-height: 440px; } }
 </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -484,7 +505,6 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 
 <!-- ── HERO ─────────────────────────────────────────── -->
 <section class="hero">
-  <img class="hero-img" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1800&q=80" alt="" />
   <div class="hero-gradient"></div>
 
   <div class="hero-body">
@@ -599,9 +619,13 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 
 <!-- ── HOW IT WORKS ──────────────────────────────────── -->
 <div class="split" id="how-it-works">
-  <div class="split-img">
-    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Data compliance dashboard" />
-    <div class="split-img-overlay"></div>
+  <div class="split-img art">
+    <div class="art-flow" aria-hidden="true">
+      <small>Ask</small><div class="node">Analyst sends a prompt</div><i></i>
+      <small>Check</small><div class="node on">MNPI, PII and investment-advice detection</div><i></i>
+      <small>Record</small><div class="node">WORM storage, 7-year retention</div><i></i>
+      <small>Review</small><div class="node">Compliance dashboard</div>
+    </div>
   </div>
   <div class="split-content">
     <div class="split-inner fade">
@@ -639,41 +663,39 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
     <!-- 1 -->
     <div class="uc-card fade">
       <div class="uc-img">
-        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="Research" />
         <div class="uc-img-overlay" style="background:linear-gradient(135deg,rgba(0,194,181,0.75) 0%,rgba(0,0,0,0.5) 100%)"></div>
         <div class="uc-img-content">
           <span class="uc-tag">Research &amp; Analysis</span>
           <h3>Equity &amp; Credit Research Drafting</h3>
         </div>
       </div>
-      <div class="uc-content">
+      <div class="uc-content"><div>
         <div class="micro-label">The Problem</div>
-        <p class="uc-problem">Analysts draft research memos and CIMs using AI — but every draft is a potential unregistered investment recommendation. Without a compliance layer, outputs skip review and go directly to clients or deal teams.</p>
+        <p class="uc-problem">Analysts draft research memos and CIMs using AI — but every draft is a potential unregistered investment recommendation. Without a compliance layer, outputs skip review and go directly to clients or deal teams.</p></div><div>
         <div class="micro-label">What Claude Cowork Adds</div>
         <div class="feature-list">
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Every draft prompt logged with analyst identity, timestamp, and SHA-256 hash</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Real-time detection of language that constitutes a securities recommendation — held for CCO review</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Mandatory "AI-generated — not investment advice" disclaimer injected on every output</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Full 7-year retention per SEC Rule 17a-4 — exportable for FINRA examination on demand</span></div>
-        </div>
+        </div></div>
       </div>
     </div>
 
     <!-- 2 -->
     <div class="uc-card fade" style="transition-delay:0.08s">
-      <div class="uc-content" style="order:1">
+      <div class="uc-content" style="order:1"><div>
         <div class="micro-label">The Problem</div>
-        <p class="uc-problem">Compliance teams spend days manually reviewing AI-assisted communications for MNPI, forward-looking statements, and fair disclosure obligations before earnings or transaction announcements.</p>
+        <p class="uc-problem">Compliance teams spend days manually reviewing AI-assisted communications for MNPI, forward-looking statements, and fair disclosure obligations before earnings or transaction announcements.</p></div><div>
         <div class="micro-label">What Claude Cowork Adds</div>
         <div class="feature-list">
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Pre-submission scan identifies MNPI and Reg FD exposure before content leaves the firm</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Dual-control workflow: flagged prompts require second compliance officer approval before response releases</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Audit chain links the original prompt to every downstream communication — one click from regulator request to full record</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">XBRL and CSV export formats match standard SEC submission requirements</span></div>
-        </div>
+        </div></div>
       </div>
       <div class="uc-img" style="order:2">
-        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="Legal compliance" />
         <div class="uc-img-overlay" style="background:linear-gradient(135deg,rgba(139,92,246,0.7) 0%,rgba(0,0,0,0.5) 100%)"></div>
         <div class="uc-img-content">
           <span class="uc-tag">Communications Compliance</span>
@@ -685,23 +707,22 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
     <!-- 3 -->
     <div class="uc-card fade" style="transition-delay:0.16s">
       <div class="uc-img">
-        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80" alt="Due diligence" />
         <div class="uc-img-overlay" style="background:linear-gradient(135deg,rgba(16,185,129,0.7) 0%,rgba(0,0,0,0.5) 100%)"></div>
         <div class="uc-img-content">
           <span class="uc-tag">Deal Execution</span>
           <h3>M&amp;A Due Diligence &amp; CIM Generation</h3>
         </div>
       </div>
-      <div class="uc-content">
+      <div class="uc-content"><div>
         <div class="micro-label">The Problem</div>
-        <p class="uc-problem">Deal teams use Claude to synthesize data room documents, draft CIMs, and create management presentations — all containing confidential, deal-sensitive information. No firm-grade access controls means any analyst can prompt with carve-out details.</p>
+        <p class="uc-problem">Deal teams use Claude to synthesize data room documents, draft CIMs, and create management presentations — all containing confidential, deal-sensitive information. No firm-grade access controls means any analyst can prompt with carve-out details.</p></div><div>
         <div class="micro-label">What Claude Cowork Adds</div>
         <div class="feature-list">
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Deal-level access scoping — only authorized team members can prompt with confidential project data</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">PII auto-redaction before prompts leave your perimeter — client names, financial identifiers scrubbed in transit</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">All CIM drafts logged against deal code — full chain of custody for every document generation event</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Configured on claude-opus-4-7 for highest accuracy in complex financial document synthesis</span></div>
-        </div>
+        </div></div>
       </div>
     </div>
 
@@ -770,7 +791,7 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 
 <!-- ── WHY LEXAI SPLIT ────────────────────────────────── -->
 <div class="split">
-  <div class="split-content" style="order:2">
+  <div class="split-content solo">
     <div class="split-inner fade">
       <div class="label"><span class="label-line"></span>Why LexAi</div>
       <h2>We built this because the<br /><em style="color:#00c2b5">gap was real.</em></h2>
@@ -782,10 +803,6 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
         <div class="check-item"><span class="check-mark">✓</span><span class="check-text">Ongoing support through regulatory changes — we update your config when guidance shifts</span></div>
       </div>
     </div>
-  </div>
-  <div class="split-img" style="order:1">
-    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Financial district" />
-    <div class="split-img-overlay"></div>
   </div>
 </div>
 
