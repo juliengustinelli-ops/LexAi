@@ -456,6 +456,37 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 .nav-links a { white-space: nowrap; }
 @media (max-width: 1000px) { .nav-right { display: none; } .hamburger { display: flex; } }
 @media (max-width: 1280px) and (min-width: 769px) { .nav-links { gap: 1.1rem; } .nav-right { gap: 1.2rem; } .nav-links a { font-size: 0.9rem; } .nav-cta { padding: 0.55rem 1rem; font-size: 0.8rem; white-space: nowrap; } }
+
+.uc-img { background: #0b0d19; }
+.split-img.art { display: flex; align-items: center; justify-content: center; padding: 48px 32px; background:
+  radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,194,181,.2), transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+  linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px, #0f1223; }
+.art-flow, .art-tenant { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 420px; color: #fff; }
+.art .node { border: 1px solid rgba(255,255,255,.18); background: #161a2e; border-radius: 10px; padding: 12px 20px; font-size: 14px; font-weight: 600; text-align: center; }
+.art .node.on { background: #00c2b5; border-color: #00c2b5; }
+.art-flow > i { width: 2px; height: 34px; background: #00c2b5; }
+.art .outs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.art-tenant { position: relative; border: 1px dashed rgba(0,194,181,.55); border-radius: 20px; padding: 56px 24px 32px; gap: 28px; }
+.art-tenant .tag { position: absolute; top: -12px; background: #0f1223; padding: 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #00c2b5; }
+@media (max-width: 900px) { .split-img.art { min-height: 380px; } }
+
+.hero { min-height: 0; }
+.hero-body { grid-template-columns: 1.1fr 1fr; align-items: center; padding-bottom: 56px; }
+.hero-body h1 { font-size: clamp(34px,3.5vw,46px); }
+.uc-card { flex-direction: column; }
+.uc-img { width: 100%; min-height: 0; }
+.uc-img-overlay { z-index: 0; }
+.uc-img-content { position: relative; padding: 28px 36px; }
+.uc-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.split { min-height: 0; }
+.art-flow { align-self: stretch; margin: 0 auto; justify-content: center; }
+.art-flow > i { flex: 1; min-height: 24px; max-height: 90px; height: auto; }
+.art-flow small { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #00c2b5; margin: 4px 0 8px; }
+#security .split-content { width: 100%; }
+#security .split-inner { max-width: 1080px !important; margin: 0 auto; }
+#security .check-list { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px 32px !important; }
+@media (max-width: 900px) { .hero-body, .uc-content, #security .check-list { grid-template-columns: 1fr; } .split-img.art { min-height: 440px; } }
 </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -652,9 +683,13 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 
 <!-- ── HOW IT WORKS ──────────────────────────────────── -->
 <div class="split" id="how-it-works">
-  <div class="split-img">
-    <img src="ms365-assets/process.jpg" alt="A team collaborating around a table with laptops and notebooks" loading="lazy" />
-    <div class="split-img-overlay"></div>
+  <div class="split-img art">
+    <div class="art-flow" aria-hidden="true">
+      <small>Connect</small><div class="node">New email in Outlook</div><i></i>
+      <small>Understand</small><div class="node on">Azure OpenAI reads it</div><i></i>
+      <small>Act</small><div class="outs"><div class="node">Filed</div><div class="node">OneDrive</div><div class="node">Tracker</div><div class="node">CRM</div></div><i></i>
+      <small>Prove</small><div class="node">Decision recorded in Azure Storage</div>
+    </div>
   </div>
   <div class="split-content">
     <div class="split-inner fade">
@@ -689,28 +724,27 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
   <div class="uc-list">
     <div class="uc-card fade">
       <div class="uc-img">
-        <img src="ms365-assets/pe-boardroom.jpg" alt="Two men in suits talking in a boardroom" style="object-position:center 35%" loading="lazy" />
         <div class="uc-img-overlay" style="background:linear-gradient(135deg,rgba(0,194,181,0.75) 0%,rgba(0,0,0,0.5) 100%)"></div>
         <div class="uc-img-content">
           <span class="uc-tag">Private Equity</span>
           <h3>Microsoft 365 + Azure, working as one system</h3>
         </div>
       </div>
-      <div class="uc-content">
+      <div class="uc-content"><div>
         <div class="micro-label">Client</div>
         <p class="uc-problem" style="margin-bottom:16px">A global PE firm with $700M+ in annual revenue</p>
         <div class="micro-label">The Problem</div>
         <p class="uc-problem" style="margin-bottom:16px">Years of email had piled up in one executive's mailbox, with work and personal mail mixed together, tax documents buried among them, and no easy way to search it all or back it up independently.</p>
         <div class="micro-label">What We Did</div>
         <p class="uc-problem" style="margin-bottom:16px">We took a single executive mailbox with years of accumulated mail and turned it into a managed, searchable system on Microsoft 365 and Azure.</p>
-        <div class="micro-label">What We Delivered</div>
+        </div><div><div class="micro-label">What We Delivered</div>
         <div class="feature-list">
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Azure OpenAI sorted new mail automatically, without changing how the executive worked in Outlook</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Tax-relevant documents were found in the inbox and logged for the accountant, with questionable items set aside for review</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Years of mail were copied to OneDrive, and new mail followed within a minute</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">A nightly job rebuilt one searchable index covering more than 175,000 emails</span></div>
           <div class="feature-item"><span class="feature-check">✓</span><span class="feature-text">Access was limited to that one mailbox, and only designated administrators could open the archive</span></div>
-        </div>
+        </div></div>
       </div>
     </div>
   </div>
@@ -733,10 +767,7 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
       </div>
     </div>
   </div>
-  <div class="split-img" style="order:2">
-    <img src="ms365-assets/security.jpg" alt="A professional reviewing business charts on a tablet" loading="lazy" />
-    <div class="split-img-overlay"></div>
-  </div>
+  
 </div>
 
 <!-- ── WHY LEXAI ─────────────────────────────────────── -->
@@ -754,8 +785,7 @@ footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
 </section>
 
 <!-- ── CTA ───────────────────────────────────────────── -->
-<div class="cta-band has-photo">
-  <img class="cta-photo fade" src="ms365-assets/contact.jpg" alt="Two colleagues talking in a bright, sunlit office" loading="lazy" />
+<div class="cta-band">
   <div class="fade">
     <h2>Your Microsoft 365 can do a lot more than it does today.</h2>
     <p>Tell us where you're losing time and focus. We'll show you what can be automated and what it takes to do it securely.</p>
