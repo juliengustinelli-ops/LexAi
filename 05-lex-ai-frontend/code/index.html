@@ -1,869 +1,170 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Manrope,sans-serif;background:#080a1c;color:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:12px;z-index:9;margin:12px auto 0;width:calc(100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 26px;border-radius:60px;background:rgba(20,24,56,.82);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px)}
+.logo{font-size:1.4rem;font-weight:700} em,.logo span{font-style:normal;color:#19d3c5}
+.links{display:flex;gap:24px;align-items:center;font-size:.88rem;font-weight:500;white-space:nowrap}
+.btn{display:inline-block;border-radius:40px;padding:11px 24px;font-weight:600;font-size:.9rem;background:#00b3a7;white-space:nowrap}
+.btn.light{background:#fff;color:#0b0d26}
+.hero{position:relative;text-align:center;padding:96px 20px 88px;margin-top:-76px;padding-top:190px;background:radial-gradient(ellipse 55% 70% at 8% 10%,rgba(0,194,181,.32),transparent 70%),radial-gradient(ellipse 50% 70% at 92% 40%,rgba(84,72,220,.34),transparent 70%)}
+#wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>*:not(canvas){position:relative}
+.tag{font-size:.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#19d3c5;margin-bottom:18px}
+h1{font-size:clamp(2.3rem,5.6vw,4.2rem);font-weight:500;line-height:1.12;letter-spacing:-1px}
+.sub{max-width:640px;margin:22px auto 32px;font-size:1.08rem;color:#c9cde8;text-wrap:balance}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:500;line-height:1.18;letter-spacing:-.5px}
+.center{text-align:center;margin-bottom:40px}
+.center p,.muted{color:#b9bedd} .center p{margin-top:12px}
+.strip{padding:26px 0;border-block:1px solid rgba(255,255,255,.07)}
+.strip p{text-align:center;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:#8389b3;margin-bottom:14px}
+.strip div{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;font-size:1.15rem;font-weight:700;color:#7fd9e8}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:center}
+.two h3{font-size:1.4rem;font-weight:500;color:#19d3c5;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:linear-gradient(160deg,rgba(40,46,100,.55),rgba(17,20,48,.75));border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:28px}
+.card h3{font-size:1.15rem;font-weight:600;margin-bottom:8px}
+.card p{color:#b9bedd;font-size:.93rem}
+.num{font-size:2.6rem;font-weight:600;color:#19d3c5;line-height:1}
+.small{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#8389b3}
+.glow{background:radial-gradient(ellipse 60% 80% at 100% 50%,rgba(84,72,220,.28),transparent 70%)}
+.agents{list-style:none;display:grid;gap:12px}
+.agents li{display:flex;gap:18px;align-items:center;padding:14px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(20,24,56,.6)}
+.agents svg{width:34px;height:34px;flex:none;color:#19d3c5}
+.agents b{display:block;font-weight:600} .agents span{color:#b9bedd;font-size:.88rem}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.quotes blockquote{font-size:1.02rem;margin-bottom:16px}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.values div{border-top:2px solid #00b3a7;padding-top:14px} .values b{display:block;margin-bottom:4px} .values span{color:#b9bedd;font-size:.9rem}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.person{display:flex;gap:22px;align-items:center}
+.person img{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 15%;flex:none}
+.closing{background:radial-gradient(ellipse 70% 100% at 50% 100%,rgba(0,194,181,.34),transparent 72%)}
+.cta{text-align:center}
+.cta h2{margin-bottom:12px} .cta p{color:#c9cde8;margin-bottom:28px}
+footer{padding:26px 24px;display:flex;justify-content:space-between;color:#8389b3;font-size:.85rem}
+@media(max-width:980px){.links a:not(.btn){display:none}}
+@media(max-width:800px){.two,.grid3,.quotes,.team{grid-template-columns:1fr;gap:24px}.values{grid-template-columns:1fr 1fr}section{padding:56px 0}}
+@media(max-width:460px){.person{flex-direction:column;text-align:center}.values{grid-template-columns:1fr}}
+
+.v2nav{position:sticky;top:12px;z-index:1000;margin:12px auto 0;width:calc(100% - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:10px 12px 10px 26px;border-radius:40px;background:rgba(20,24,56,.9);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px);font-family:Manrope,sans-serif;color:#fff;line-height:1.6}
+.v2logo{font-size:1.8rem;font-weight:800;color:#fff;text-decoration:none;margin-right:auto} .v2logo span{color:#19d3c5}
+.v2links{display:flex;gap:28px;font-size:1.05rem;font-weight:500;white-space:nowrap}
+.v2links a{color:#fff;text-decoration:none;font-weight:500} .v2links a.on,.v2links a:hover{color:#19d3c5}
+.v2btn{border-radius:40px;padding:13px 28px;font-weight:600;font-size:1.05rem;background:#00b3a7;color:#fff;text-decoration:none;white-space:nowrap}
+@media(max-width:1180px){.v2nav{border-radius:22px;padding:10px 14px}.v2links{order:3;width:100%;overflow-x:auto;gap:18px;padding:2px 0 4px}}
+</style><style>
+footer.v2foot{display:block;box-sizing:border-box;padding:56px 53px 30px 39px;margin:0;border:0;background:transparent;width:100%;max-width:none;font-family:Manrope,sans-serif;line-height:1.6}
+.v2fin,.v2flow{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.v2fin{align-items:flex-start}
+.v2fin .v2logo{margin:0;font-size:2.7rem;line-height:1.1}
+.v2fcols{display:grid;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:28px 72px}
+.v2fcols a{color:#fff;text-decoration:none;font-size:1.05rem;font-weight:400} .v2fcols a.on,.v2fcols a:hover{color:#19d3c5}
+.v2flow{align-items:flex-end;margin-top:72px}
+footer.v2foot .v2copy{color:#fff;font-size:.85rem;margin:0 0 14px}
+.v2legal{color:#9ea3c4;font-size:.85rem;text-decoration:none}
+.v2in{color:#fff;display:inline-flex} .v2in:hover,.v2legal:hover{color:#19d3c5}
+@media(max-width:1180px){footer.v2foot{padding-left:27px;padding-right:55px}}
+@media(max-width:600px){.v2fin{flex-direction:column}.v2fcols{gap:20px 40px}.v2flow{margin-top:44px}}
+</style>
+<style>
+.proc{background:radial-gradient(ellipse 40% 45% at 100% 0,rgba(84,72,220,.34),transparent 70%)}
+.proc .pwrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.proc em{font-style:normal;color:#19d3c5}
+.proc .pkick{text-align:center;color:#19d3c5;font-weight:700;letter-spacing:5px;text-transform:uppercase;font-size:.82rem;margin-bottom:14px}
+.proc h2{text-align:center;font-weight:700;margin-bottom:14px}
+.proc .plead{text-align:center;color:#c9cde8;margin-bottom:48px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.phead{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.phead span{width:52px;height:52px;flex:none;border-radius:50%;border:2px solid #19d3c5;color:#19d3c5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem}
+.phead h3{font-size:2rem;margin:0}
+.phead i{flex:1;height:1px;background:rgba(150,160,220,.5)}
+.pstep:last-child .phead i{display:none}
+.pstep h4{color:#19d3c5;font-size:1.15rem;margin-bottom:12px}
+.pstep p{color:#d5d8ee;margin-bottom:20px}
+.pstep ul{list-style:none;padding:0}
+.pstep li{position:relative;padding-left:32px;margin-bottom:10px;color:#d5d8ee}
+.pstep li::before{content:'';position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;background:#19d3c5}
+.pilot{margin-top:52px;text-align:center;border:1px solid rgba(25,211,197,.6);border-radius:24px;background:#121735;padding:30px 24px 34px}
+.pilot h3{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:10px}
+.pilot p{color:#c9cde8;margin-bottom:24px}
+.pilot a{display:inline-block;background:#00b3a7;color:#fff;font-weight:800;border-radius:40px;padding:16px 52px;text-decoration:none}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}.phead i{display:none}.pilot a{padding:14px 22px}}
+</style>
+<style>
+body::before,body::after{content:'';position:fixed;z-index:-1;pointer-events:none;width:90vmax;height:90vmax;border-radius:50%;animation:lexpulse 6s ease-in-out infinite alternate}
+body::before{left:-45vmax;top:5vh;background:radial-gradient(closest-side,rgba(0,194,181,.34),transparent)}
+body::after{right:-45vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(84,72,220,.46),transparent);animation-delay:-3s}
+.hero,.glow,.proc,.closing,.strip{background:none}
+.strip{border:0}
+#wave{-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+html body{background-image:none !important}
+.pvh{position:relative;text-align:center;margin:-72px calc(50% - 50vw) 0;padding:64px 20px 40px}
+.pvh+p{margin-top:0}
+.pv .pvh+h2{margin-top:8px}
+.pvh canvas{position:absolute;inset:0;width:100%;height:100%}
+.pvh h1,.pvh p{position:relative;margin-bottom:8px}
+@keyframes lexpulse{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;opacity:.7}}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FBM9025DQ4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-FBM9025DQ4');
 </script>
-<meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="/favicon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Custom Software &amp; AI &mdash; LexAi</title>
-<meta name="description" content="LexAi builds custom software &mdash; CRMs, CMSs, and internal tools &mdash; with AI built in from day one. A senior two-person team that plans and builds in the same breath.">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Poppins', sans-serif; background: #f4f6f8; color: #0b0d19; line-height: 1.75; }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    height: 84px; display: flex; align-items: center; justify-content: space-between;
-    padding: 0 2.5rem;
-    background: transparent;
-    backdrop-filter: none;
-    border-bottom: 1px solid transparent;
-    transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
-  }
-  nav.scrolled {
-    background: rgba(11,13,25,0.9);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255,255,255,.08);
-  }
-  .logo { font-size: 1.9rem; font-weight: 700; color: #fff; text-decoration: none; }
-  .logo span { color: #00c2b5; }
-  .nav-right { display: flex; align-items: center; gap: 2.5rem; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 1rem; font-weight: 300; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: #00c2b5; }
-  .nav-dropdown { position: relative; }
-  .nav-dropdown > a {
-    display: flex; align-items: center; gap: 5px;
-    color: rgba(255,255,255,0.85); text-decoration: none;
-    font-size: 1rem; font-weight: 300; transition: color 0.2s; cursor: pointer;
-  }
-  .nav-dropdown > a.active,
-  .nav-dropdown:hover > a { color: #00c2b5; }
-  .dropdown-menu {
-    position: absolute; top: 100%; left: -19px;
-    padding-top: 12px;
-    background: transparent;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.15s;
-  }
-  .dropdown-menu-inner {
-    background: rgba(11,13,25,0.98);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 8px;
-    padding: 4px 0;
-    min-width: 160px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
-  }
-  .nav-dropdown:hover .dropdown-menu {
-    opacity: 1; pointer-events: all;
-  }
-  .dropdown-menu a {
-    display: block;
-    padding: 10px 18px;
- font-weight: 400;
-    color: rgba(255,255,255,0.6); text-decoration: none;
-    transition: color 0.15s;
-    white-space: nowrap;
-  }
-  .dropdown-menu a:hover { color: #fff; }
-  .dropdown-menu a.active { color: #00c2b5; font-weight: 500; }
-  .nav-cta { background: #00c2b5; color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.88rem; padding: 0.6rem 1.4rem; border-radius: 25px; border: none; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
-  .nav-cta:hover { opacity: 0.85; }
-
-  /* HERO */
-  .hero {
-    background-color: #080b16;
-    background-image:
-      radial-gradient(ellipse 100% 80% at 10% 40%, rgba(0,194,181,1)  0%, transparent 65%),
-      radial-gradient(ellipse  80% 70% at 90% 65%, rgba(0,180,194,.9) 0%, transparent 65%),
-      radial-gradient(ellipse  60% 50% at 55%  0%, rgba(0,194,181,.7) 0%, transparent 60%);
-    background-size: 200% 200%;
-    background-position: 100% 50%, 0% 50%, 60% 90%;
-    padding: 10rem 2rem 5rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg { display: none; }
-  .hero::before { content: none; }
-  .hero > *:not(.hero-bg):not(#neural-canvas) { position: relative; z-index: 2; }
-  #neural-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .hero-eyebrow {
-    display: inline-block; background: rgba(0,194,181,0.12); color: #00c2b5;
-    font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 3px;
-    padding: 6px 20px; border-radius: 20px; border: 1px solid rgba(0,194,181,0.25);
-    margin-bottom: 1.6rem;
-  }
-  .hero h1 {
-    font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 700; color: #f0f0f0;
-    line-height: 1.15; margin-bottom: 1.4rem; max-width: 820px; margin-left: auto; margin-right: auto;
-  }
-  .hero h1 em { color: #00c2b5; font-style: normal; }
-  .hero-sub {
-    font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.85); max-width: 580px;
-    margin: 0 auto 2.5rem; line-height: 1.75; letter-spacing: 0;
-  }
-  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .btn-primary {
-    background: #00c2b5; color: #fff; font-family: 'Poppins', sans-serif;
-    font-weight: 700; font-size: 0.95rem; padding: 0.85rem 2rem;
-    border-radius: 30px; text-decoration: none; transition: opacity 0.2s;
-  }
-  .btn-primary:hover { opacity: 0.85; }
-  .btn-ghost {
-    background: transparent; color: rgba(255,255,255,0.75); font-family: 'Poppins', sans-serif;
-    font-weight: 600; font-size: 0.95rem; padding: 0.85rem 2rem;
-    border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); text-decoration: none;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-ghost:hover { border-color: #00c2b5; color: #00c2b5; }
-
-  /* TRUST BAR */
-  .trust-bar {
-    background: #0f1223;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    padding: 1.4rem 2rem;
-    display: flex; align-items: center; justify-content: center; gap: 2.5rem;
-    flex-wrap: wrap;
-  }
-  .trust-item { display: flex; align-items: center; gap: 0.55rem; color: rgba(255,255,255,0.85); font-size: 0.82rem; font-weight: 300; }
-  .trust-item svg { color: #00c2b5; flex-shrink: 0; }
-
-  /* The checkmark bar sits inside the hero so the animation runs behind it */
-  .hero { padding-bottom: 0; }
-  .hero .trust-bar {
-    background: transparent; border: none;
-    margin: 4.5rem -2rem 0; padding: 1.7rem 2rem;
-  }
-  .hero .trust-item { color: rgba(255,255,255,0.92); font-size: 0.88rem; }
-
-  /* SECTION COMMONS */
-  .section { padding: 5rem 2rem; }
-  .section.alt { background: #fff; }
-  .container { max-width: 1080px; margin: 0 auto; }
-  .section-label {
-    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px;
-    color: #00c2b5; margin-bottom: 0.8rem;
-  }
-  .section-title { font-size: clamp(1.7rem, 3.5vw, 2.5rem); font-weight: 700; color: #0b0d19; line-height: 1.2; margin-bottom: 1rem; }
-  .section-title em { color: #00c2b5; font-style: normal; }
-  .section-body { font-size: 1rem; color: #555; max-width: 620px; line-height: 1.85; }
-
-  /* POSITIONING CALLOUT */
-  .callout-strip {
-    background: #0b0d19;
-    border-radius: 18px;
-    padding: 3.5rem 3rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    margin: 3rem 0;
-  }
-  @media (max-width: 700px) { .callout-strip { grid-template-columns: 1fr; } }
-  .callout-strip .left-text h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 1rem; }
-  .callout-strip .left-text h2 em { color: #00c2b5; font-style: normal; }
-  .callout-strip .left-text p { color: rgba(255,255,255,0.6); font-size: 0.97rem; line-height: 1.8; }
-  .callout-right { display: flex; flex-direction: column; gap: 1.2rem; }
-  .compare-item { display: flex; gap: 1rem; align-items: flex-start; }
-  .compare-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(0,194,181,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-  .compare-icon svg { color: #00c2b5; }
-  .compare-text strong { display: block; color: #fff; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
-  .compare-text span { color: rgba(255,255,255,0.5); font-size: 0.87rem; line-height: 1.6; }
-
-  /* SECTION IMAGE */
-  .section-img {
-    width: 100%; border-radius: 16px; overflow: hidden;
-    margin-top: 3rem; aspect-ratio: 16/7;
-    position: relative;
-  }
-  .section-img img {
-    width: 100%; height: 100%; object-fit: cover; object-position: center;
-    display: block;
-  }
-  .section-img-caption {
-    position: absolute; bottom: 0; left: 0; right: 0;
-    padding: 1.5rem 2rem;
-    background: linear-gradient(to top, rgba(11,13,25,0.75) 0%, transparent 100%);
-    color: rgba(255,255,255,0.7); font-size: 0.82rem; font-style: italic;
-  }
-
-  /* FULL BLEED IMAGE BREAK */
-  .image-break {
-    width: 100%; aspect-ratio: 21/7; overflow: hidden; position: relative;
-  }
-  .image-break img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
-  .image-break-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to right, rgba(11,13,25,0.92) 0%, rgba(11,13,25,0.75) 60%, rgba(11,13,25,0.3) 100%);
-    display: flex; align-items: center; padding: 3rem 4rem;
-  }
-  .image-break-quote {
-    max-width: 780px;
-    font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 700; color: #fff; line-height: 1.4; text-shadow: 0 2px 12px rgba(0,0,0,0.5);
-  }
-  .image-break-quote em { color: #00c2b5; font-style: normal; }
-
-  /* HOW WE WORK STEPS */
-  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
-  @media (max-width: 800px) { .steps-grid { grid-template-columns: 1fr; } }
-  .step-card {
-    background: #fff;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    padding: 2rem 1.8rem;
-    position: relative;
-    transition: box-shadow 0.2s, transform 0.2s;
-  }
-  .step-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.08); transform: translateY(-3px); }
-  .step-num {
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-    color: #00c2b5; margin-bottom: 0.8rem;
-  }
-  .step-card h3 { font-size: 1.1rem; font-weight: 700; color: #0b0d19; margin-bottom: 0.6rem; }
-  .step-card p { font-size: 0.9rem; color: #555; line-height: 1.75; }
-  .step-connector {
-    display: none;
-  }
-
-  /* SERVICES */
-  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
-  @media (max-width: 900px) { .services-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 580px) { .services-grid { grid-template-columns: 1fr; } }
-  .service-card {
-    background: #fff;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    border-top: 4px solid #00c2b5;
-    padding: 2rem 1.8rem;
-    transition: box-shadow 0.2s, transform 0.2s;
-  }
-  .service-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.08); transform: translateY(-3px); }
-  .service-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(0,194,181,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
-  .service-icon svg { color: #00c2b5; }
-  .service-card h3 { font-size: 1.05rem; font-weight: 700; color: #0b0d19; margin-bottom: 0.6rem; }
-  .service-card p { font-size: 0.88rem; color: #555; line-height: 1.75; }
-  .service-bullets { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
-  .service-bullets li { font-size: 0.84rem; color: #444; display: flex; align-items: flex-start; gap: 0.5rem; }
-  .service-bullets li::before { content: '—'; color: #00c2b5; font-weight: 700; flex-shrink: 0; }
-
-  /* USE CASES */
-  .use-cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2.5rem; }
-  @media (max-width: 680px) { .use-cases-grid { grid-template-columns: 1fr; } }
-  .uc-card {
-    background: #f4f6f8;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-    padding: 1.6rem 1.5rem;
-    display: flex; gap: 1rem; align-items: flex-start;
-  }
-  .uc-icon { width: 36px; height: 36px; border-radius: 9px; background: rgba(0,194,181,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-  .uc-icon svg { color: #00c2b5; }
-  .uc-card strong { display: block; font-size: 0.95rem; font-weight: 700; color: #0b0d19; margin-bottom: 0.4rem; }
-  .uc-card span { font-size: 0.86rem; color: #555; line-height: 1.7; }
-  .uc-eg { display: block; margin-top: 0.65rem; font-size: 0.82rem; color: #00897f; font-style: italic; }
-
-  /* TEAM */
-  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
-  @media (max-width: 640px) { .team-grid { grid-template-columns: 1fr; } }
-  .team-card {
-    background: #fff;
-    border-radius: 16px;
-    border: 1px solid #e2e8f0;
-    padding: 0;
-    overflow: hidden;
-  }
-  .team-photo-wrap {
-    width: 100%; aspect-ratio: 4/3;
-    overflow: hidden;
-    background: #e2e8f0;
-  }
-  .team-avatar {
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: center top;
-    display: block;
-  }
-  .team-body { padding: 1.8rem 2rem 2rem; }
-  .team-card .name { font-size: 1.15rem; font-weight: 700; color: #0b0d19; }
-  .team-card .role { font-size: 0.8rem; font-weight: 600; color: #00a89d; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.9rem; }
-  .team-card p { font-size: 0.9rem; color: #555; line-height: 1.8; }
-  .team-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.2rem; }
-  .team-tag { background: #f4f6f8; color: #444; font-size: 0.77rem; font-weight: 500; padding: 4px 12px; border-radius: 20px; border: 1px solid #e2e8f0; }
-  .team-tag.highlight { background: rgba(0,194,181,0.1); color: #00897f; border-color: rgba(0,194,181,0.3); font-weight: 600; }
-
-  /* CTA FOOTER */
-  .cta-section { background: #0b0d19; padding: 6rem 2rem; text-align: center; position: relative; overflow: hidden; }
-  .cta-section > *:not(#cta-canvas) { position: relative; z-index: 2; }
-  #cta-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .cta-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; color: #fff; margin-bottom: 1rem; line-height: 1.2; }
-  .cta-section h2 em { color: #00c2b5; font-style: normal; }
-  .cta-section p { color: rgba(255,255,255,0.85); font-size: 1.05rem; font-weight: 300; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.75; }
-  .cta-note { margin-top: 1.5rem; font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.85); line-height: 1.75; }
-
-  /* FOOTER */
-  footer {
-    background: #070910; padding: 2rem 2.5rem;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.06);
-  }
-  .footer-logo { font-size: 1.1rem; font-weight: 700; color: rgba(255,255,255,0.5); text-decoration: none; }
-  .footer-logo span { color: #00c2b5; }
-  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
-
-  /* MOBILE NAV */
-  .hamburger {
-    display: none;
-    flex-direction: column; justify-content: center; align-items: center;
-    gap: 5px; background: none; border: none; cursor: pointer; padding: 6px;
-  }
-  .hamburger span {
-    display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px;
-    transition: transform 0.3s, opacity 0.3s;
-  }
-  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .mobile-menu {
-    display: none;
-    position: fixed; top: 84px; left: 0; right: 0; bottom: 0; z-index: 99;
-    background: rgba(11,13,25,0.97);
-    flex-direction: column; align-items: center; justify-content: center;
-    gap: 2rem;
-    padding: 2rem;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    color: rgba(255,255,255,0.85); text-decoration: none; font-size: 1.4rem;
-    font-weight: 500; transition: color 0.2s;
-  }
-  .mobile-menu a:hover { color: #00c2b5; }
-  .mobile-menu .nav-cta { font-size: 1rem; margin-top: 1rem; }
-  .mobile-nav-group { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-  .mobile-nav-group-label {
-    font-size: 1.4rem; font-weight: 500;
-    color: rgba(255,255,255,0.85);
-  }
-  .mobile-nav-group-links { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
-  .mobile-nav-group-links a { font-size: 1.05rem !important; color: rgba(255,255,255,0.6) !important; }
-  .mobile-nav-group-links a:hover { color: #00c2b5 !important; }
-
-  @media (max-width: 768px) {
-    .nav-right { display: none; }
-    .hamburger { display: flex; }
-
-    /* Why Choose section */
-    .why-choose-grid {
-      grid-template-columns: 1fr !important;
-    }
-    .why-choose-divider { display: none !important; }
-
-    /* Image break quotes */
-    .image-break-overlay { padding: 2rem 1.5rem; }
-    .image-break { aspect-ratio: 4/3; }
-  }
-/* keeps the menu on one line on narrower screens */
-.nav-links a { white-space: nowrap; }
-@media (max-width: 1000px) { .nav-right { display: none; } .hamburger { display: flex; } }
-@media (max-width: 1280px) and (min-width: 769px) { .nav-links { gap: 1.1rem; } .nav-right { gap: 1.2rem; } .nav-links a { font-size: 0.9rem; } .nav-cta { padding: 0.55rem 1rem; font-size: 0.8rem; white-space: nowrap; } }
-
-  .quote-band { padding: 4.5rem 2rem; text-align: center; background:
-    radial-gradient(ellipse 60% 120% at 50% 110%, rgba(0,194,181,.22), transparent 70%),
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px, #0f1223; }
-  .quote-band .image-break-quote { margin: 0 auto; }
-  .quote-band .image-break-quote::before { content: ''; display: block; width: 48px; height: 3px; background: #00c2b5; margin: 0 auto 1.6rem; }
-  .flow { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
-  .flow span { border: 1px solid #cbd5e1; border-radius: 30px; padding: .6rem 1.4rem; font-size: .85rem; font-weight: 600; white-space: nowrap; }
-  .flow span.on { background: #00c2b5; border-color: #00c2b5; color: #fff; }
-  .flow i { flex: 1; height: 2px; background: linear-gradient(90deg, #cbd5e1, #00c2b5); }
-  .services-grid { margin-top: 3rem; }
-  @media (max-width: 700px) { .flow { flex-direction: column; } .flow i { flex: none; width: 2px; height: 24px; } }
-.hero-sub { text-wrap: balance; }
-</style>
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js"></script>
-</head>
-<body>
-
-<!-- NAV -->
-<nav>
-  <a href="https://www.lexaib2b.com" class="logo">Lex<span>Ai</span></a>
-  <div class="nav-right">
-    <ul class="nav-links">
-      <li><a href="/about">About</a></li>
-      <li><a href="/team">Team</a></li>
-      <li><a href="/services">Services</a></li>
-      <li><a href="/case-studies">Case Studies</a></li>
-      <li class="nav-dropdown">
-        <a href="/microsoft-365-azure">Microsoft 365</a>
-        <div class="dropdown-menu">
-          <div class="dropdown-menu-inner">
-            <a href="/microsoft-365-azure">Outlook Agents</a>
-            <a href="/microsoft-365-crm">CRM Agents</a>
-          </div>
-        </div>
-      </li>
-      <li class="nav-dropdown">
-        <a>Claude Cowork</a>
-        <div class="dropdown-menu">
-          <div class="dropdown-menu-inner">
-            <a href="/claude-cowork-setup">Setup</a>
-            <a href="/claude-cowork-optimization">Cost Efficiency</a>
-          </div>
-        </div>
-      </li>
-    </ul>
-    <a href="https://calendly.com/eric-lexaib2b/30min" target="_blank" class="nav-cta">Book a Discovery Call</a>
-  </div>
-  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="/about" onclick="closeMobileMenu()">About</a>
-  <a href="/team" onclick="closeMobileMenu()">Team</a>
-  <a href="/services" onclick="closeMobileMenu()">Services</a>
-  <a href="/case-studies" onclick="closeMobileMenu()">Case Studies</a>
-  <div class="mobile-nav-group">
-    <span class="mobile-nav-group-label">Microsoft 365</span>
-    <div class="mobile-nav-group-links">
-      <a href="/microsoft-365-azure" onclick="closeMobileMenu()">Outlook Agents</a>
-      <a href="/microsoft-365-crm" onclick="closeMobileMenu()">CRM Agents</a>
-    </div>
-  </div>
-  <div class="mobile-nav-group">
-    <span class="mobile-nav-group-label">Claude Cowork</span>
-    <div class="mobile-nav-group-links">
-      <a href="/claude-cowork-setup" onclick="closeMobileMenu()">Setup</a>
-      <a href="/claude-cowork-optimization" onclick="closeMobileMenu()">Cost Efficiency</a>
-    </div>
-  </div>
-  <a href="https://calendly.com/eric-lexaib2b/30min" target="_blank" class="nav-cta" onclick="closeMobileMenu()">Book a Discovery Call</a>
-</div>
-
-<!-- HERO -->
-<section class="hero">
-  <canvas id="neural-canvas"></canvas>
-  <div class="hero-bg"></div>
-  <div class="hero-eyebrow">Custom Software + AI Edge</div>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<title>Custom Software &amp; AI — LexAi</title>
+<meta name="description" content="LexAi builds custom agents and software for email, CRM, and outbound workflows, inside Microsoft 365, with your team in control.">
+<link rel="canonical" href="https://www.lexaib2b.com/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:title" content="Custom Software &amp; AI — LexAi">
+<meta property="og:description" content="LexAi builds custom agents and software for email, CRM, and outbound workflows, inside Microsoft 365, with your team in control.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.lexaib2b.com/">
+<meta property="og:site_name" content="LexAi">
+</head><body>
+<div class="v2nav"><a class="v2logo" href="/">Lex<span>Ai</span></a><div class="v2links"><a href="/case-studies">Case Studies</a><a href="/microsoft-365-azure">Microsoft 365</a><a href="/microsoft-365-crm">CRM Agents</a><a href="/claude-cowork-setup">Cowork Setup</a><a href="/claude-cowork-optimization">Cowork Costs</a><a href="/#team">Team</a></div><a class="v2btn" href="/contact">Get Started</a></div>
+<header class="hero"><canvas id="wave"></canvas>
+  <div class="tag">Custom Tech + AI Edge</div>
   <h1>AI built into the way<br>your firm <em>already works</em></h1>
-  <p class="hero-sub">
-    We build custom agents and software for email, CRM and day-to-day workflows, inside Microsoft 365 and Claude, with your team in control.
-  </p>
-  <div class="hero-actions">
-    <a href="https://calendly.com/eric-lexaib2b/30min" target="_blank" class="btn-primary">Book a Discovery Call</a>
-    <a href="#how-we-work" class="btn-ghost">See How We Work</a>
-  </div>
-
-  <!-- TRUST BAR -->
-  <div class="trust-bar">
-    <div class="trust-item">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-      Built for regulated environments
-    </div>
-    <div class="trust-item">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-      Working MVPs within days
-    </div>
-    <div class="trust-item">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-      20+ years in startups and enterprise software
-    </div>
-  </div>
-</section>
-
-<!-- OFFICE IMAGE BREAK -->
-<div class="quote-band"><p class="image-break-quote">"The businesses that move first on AI<br>will define the next decade of <em>software.</em>"</p></div>
-
-<!-- WHY LEXAI -->
-<section id="about" style="background:#0b0d19; padding:5rem 2rem;">
-  <div class="container">
-    <div class="why-choose-grid" style="display:grid; grid-template-columns:1fr 1px 1fr; gap:3.5rem; align-items:center;">
-      <div>
-        <h2 style="font-size:clamp(2.4rem,5vw,3.8rem); font-weight:800; color:#fff; line-height:1.1; margin:0;">Why Choose<br><span style="color:#00c2b5;">LexAi?</span></h2>
-      </div>
-      <div class="why-choose-divider" style="background:rgba(255,255,255,0.1); height:100%; min-height:140px;"></div>
-      <div>
-        <p style="color:#00c2b5; font-size:1.05rem; font-weight:600; margin-bottom:1.2rem;">Your Partner in AI Implementation</p>
-        <p style="color:rgba(255,255,255,0.85); font-size:1.05rem; font-weight:300; line-height:1.75;">We help businesses turn AI into a competitive advantage. Whether automating data pipelines or modernizing legacy systems, we build AI solutions that address high-impact business challenges.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW WE WORK -->
-<section class="section" id="how-we-work">
-  <div class="container">
-    <div class="section-label">Our Process</div>
-    <h2 class="section-title">From ambiguous problem<br>to <em>deployed solution</em></h2>
-    <p class="section-body">
-      Your firm's edge lies in its unique process&mdash;so why settle for a generic solution? We transform your specific operational hurdles into bespoke AI systems using a proven methodology that scales with you.
-    </p>
-    <div class="flow" aria-hidden="true">
-      <span>Ambiguous problem</span><i></i><span>Working MVP</span><i></i><span class="on">Deployed solution</span>
-    </div>
-
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">Step 01</div>
-        <h3>Discovery Workshop</h3>
-        <p>We sit down with your team to map existing workflows, identify bottlenecks, and surface the problem where AI can drive the highest ROI.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">Step 02</div>
-        <h3>Build & Evals</h3>
-        <p>We design and build a custom AI solution tailored to your environment, assembling your grounding data with our evaluation metrics &mdash; so you gain confidence in our solution before it goes live.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">Step 03</div>
-        <h3>Deployment & Handoff</h3>
-        <p>We deliver high-quality software with documentation, walkthroughs, and support to ensure seamless handoffs, preparing your team to own and maintain new systems.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="section alt" id="services">
-  <div class="container">
-    <div class="section-label">What We Offer</div>
-    <h2 class="section-title">Three ways to work with us</h2>
-    <p class="section-body">
-      Whether you're exploring AI for the first time or have a clear use case and need execution capacity, we have an engagement model for you.
-    </p>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 20h20M6 20V10l6-6 6 6v10"/><path d="M10 20v-6h4v6"/></svg>
-        </div>
-        <h3>End-to-End AI Product Development</h3>
-        <p>From discovery through deployment &mdash; we partner with your team to identify where AI can drive revenue, reduce cost, or improve operational efficiency, then ship it.</p>
-        <ul class="service-bullets">
-          <li>Discovery workshops & opportunity mapping</li>
-          <li>Custom LLM-powered product development</li>
-          <li>Integration into existing workflows</li>
-          <li>Ongoing iteration post-launch</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-        </div>
-        <h3>AI Integration & Enablement</h3>
-        <p>You have a clear use case but limited internal capacity. We design and deploy the solution &mdash; often placing a working MVP in front of your team within days.</p>
-        <ul class="service-bullets">
-          <li>Rapid solution scoping</li>
-          <li>Fast-track MVP delivery</li>
-          <li>Internal adoption enablement</li>
-          <li>Handoff documentation & training</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        </div>
-        <h3>Strategy & Advisory</h3>
-        <p>We advise leadership teams on how to thoughtfully integrate AI. We surface the most valuable use cases, evaluate vendors and tooling, and assess data readiness.</p>
-        <ul class="service-bullets">
-          <li>AI readiness assessment</li>
-          <li>Vendor & tooling evaluation</li>
-          <li>Use case prioritization framework</li>
-          <li>Board-ready AI strategy memo</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- IMAGE BREAK -->
-<div class="quote-band"><p class="image-break-quote">"The best businesses aren't hiring more people &mdash;<br>they're making the ones they have <em>ten times faster.</em>"</p></div>
-
-<!-- USE CASES -->
-<section class="section">
-  <div class="container">
-    <div class="section-label">Use Cases</div>
-    <h2 class="section-title">What we build<br>for <em>growing teams</em></h2>
-    <p class="section-body">
-      High-impact use cases &mdash; from quick wins to longer-term infrastructure &mdash; drawn from actual workflows that you care about.
-    </p>
-    <div class="use-cases-grid">
-      <div class="uc-card">
-        <div class="uc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
-        <div>
-          <strong>Modernize Legacy Systems</strong>
-          <span>Your business is probably running critical decisions on spreadsheets nobody fully understands anymore. We document the logic, validate the outputs, and build something your team can actually trust.</span>
-          <em class="uc-eg">e.g. That 10-year-old spreadsheet your last hire built &mdash; let's make sure it still does what you think it does.</em>
-        </div>
-      </div>
-      <div class="uc-card">
-        <div class="uc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-        <div>
-          <strong>Automate Model Setup & Data Intake</strong>
-          <span>Stop rebuilding the same models from scratch. We deploy AI systems that ingest your data &mdash; even from messy PDFs &mdash; generate a first-pass output, and adapt it to your templates.</span>
-          <em class="uc-eg">e.g. Your team focuses on reviewing the output, not manual setup.</em>
-        </div>
-      </div>
-      <div class="uc-card">
-        <div class="uc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <div>
-          <strong>Deploy AI Apps</strong>
-          <span>It shouldn't be this hard to build a useful internal AI tool. We scope it tight, build it fast, and put a working product in front of your team &mdash; without the enterprise procurement circus.</span>
-          <em class="uc-eg">e.g. Query your operational data conversationally instead of writing Python every time.</em>
-        </div>
-      </div>
-      <div class="uc-card">
-        <div class="uc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
-        <div>
-          <strong>Unlock Your Internal Data</strong>
-          <span>Your historical records, reports, and documents are an untapped asset. We build a lightweight central data layer and a chat interface so your team can actually use what you've already collected.</span>
-          <em class="uc-eg">e.g. Ask a question. Get an answer from your own data &mdash; not a generic model.</em>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section id="team" class="section alt">
-  <div class="container">
-    <div class="section-label">The Team</div>
-    <h2 class="section-title">Built by practitioners,<br><em>not theorists.</em></h2>
-    <p class="section-body">
-      We're a small team that has spent careers working with complex data in demanding industries. We don't sell AI for its own sake &mdash; we find the problems worth solving and build the right tool for the job.
-    </p>
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="team-photo-wrap">
-          <img src="/julien-headshot.jpg" alt="Julien Gustinelli" class="team-avatar">
-        </div>
-        <div class="team-body">
-          <div class="name">Julien Gustinelli</div>
-          <div class="role">Co-Founder &amp; AI Engineering Lead</div>
-          <p>Julien is a Google Gemini Alumni and former Amazon lead. He started his career at Agora Financial, where he built a deep foundation in data analysis, research, and the workflows behind high-stakes decisions. He went on to define and operationalize quality standards for consumer AI experiences at Google, influencing product direction across three major releases &mdash; Gemini 1.0, Advanced, and 2.0.</p>
-        </div>
-      </div>
-      <div class="team-card">
-        <div class="team-photo-wrap">
-          <img src="/eric-park.png" alt="Eric Park" class="team-avatar" style="object-position: center 10%;">
-        </div>
-        <div class="team-body">
-          <div class="name">Eric Park</div>
-          <div class="role">Co-Founder &amp; AI Product Lead</div>
-          <p>Eric is a serial entrepreneur and product leader deeply immersed in the operational challenges of complex, process-heavy organizations. He has spent the past decade building zero-to-one products across highly regulated industries like healthcare and education, and understands how automation fits into the way teams actually work. He is a graduate of Harvard and the University of Chicago.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section" id="contact">
-  <canvas id="cta-canvas"></canvas>
-  <div class="container">
-    <h2>Get AI into <em>production.</em></h2>
-    <p class="cta-note" style="margin-bottom:3rem;">The hardest part of AI isn't building it &mdash; it's shipping it.<br>We stay in until it's live, integrated, and delivering real returns.</p>
-    <a href="https://calendly.com/eric-lexaib2b/30min" target="_blank" class="btn-primary" style="font-size:1rem; padding:1rem 2.2rem;">Book a Discovery Call &rarr;</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <a href="#" class="footer-logo">Lex<span>Ai</span></a>
-  <p>&copy; 2026 LexAi, Inc.</p>
-</footer>
-
+  <p class="sub">We build custom agents and software for email, CRM, and outbound workflows, inside Microsoft 365, with your team in control.</p>
+  <div class="btns"><a class="btn" href="https://calendly.com/eric-lexaib2b/30min">Book a Discovery Call</a><a class="btn light" href="#work">See Our Work</a></div>
+</header>
+<div class="strip"><p>We build with and connect to</p><div><span>Microsoft 365</span><span>Azure OpenAI</span><span>SharePoint</span><span>Salesforce</span><span>HubSpot</span><span>Dynamics 365</span></div></div>
+<section><div class="wrap two"><h2>Why choose<br><em>LexAi?</em></h2><div><h3>Secure by design, not patched on later</h3><p class="muted">We build inside your own Microsoft 365 and Azure environment, with limited access and a clear record of every action. Our senior builders bring 20+ years in startups and enterprise software, so your IT team has less to worry about.</p></div></div></section>
+<section class="glow"><div class="wrap two"><div><h2>Custom AI agents for <em>your workflow</em></h2></div><ul class="agents"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>Email Sorting Agent</b><span>Files new mail by your rules and learns from your corrections.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><div><b>Archive and Search Agent</b><span>Backs up years of mail and keeps one searchable index.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9a5 5 0 0 0-5 5"/><path d="M17 4l3 3-3 3"/><path d="M4 17h9a5 5 0 0 0 5-5"/><path d="M7 20l-3-3 3-3"/></svg><div><b>CRM Sync Agent</b><span>Links emails and meetings to the right contacts and deals.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><div><b>Follow-up Drafting Agent</b><span>Drafts the next message for your team to approve.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><div><b>Document Finder Agent</b><span>Spots receipts and tax documents and logs them for review.</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div><b>Outreach Agent</b><span>Finds sign-up forms and fills them in unattended.</span></div></li></ul></div></section>
+<section id="work"><div class="wrap"><div class="center"><h2>Work we've <em>delivered</em></h2><p>Real systems, built for real teams.</p></div>
+  <div class="grid3"><a class="card" href="/case-studies#email-archive"><div class="small">Private Equity</div><div class="num" style="margin:14px 0 2px">175,000+</div><div class="small" style="margin-bottom:18px">emails indexed</div><h3>Email sorted, preserved, and searchable</h3><p>Years of one executive's mail, turned into an organized, backed-up archive on Microsoft 365 and Azure.</p></a><a class="card" href="/case-studies"><div class="small">Marketing</div><div class="num" style="margin:14px 0 2px">970+</div><div class="small" style="margin-bottom:18px">marketers using it</div><h3>Automated sign-ups and outreach</h3><p>InboxHunter, our AI agent, finds forms and fills them in unattended.</p></a><a class="card" href="/case-studies#st-vincent-ferrer"><div class="small">Education</div><div class="num" style="margin:14px 0 2px">450+</div><div class="small" style="margin-bottom:18px">hours reclaimed a year</div><h3>IT requests under control</h3><p>For St. Vincent Ferrer School, scattered requests replaced by one tracked system.</p></a></div>
+  <div class="quotes"><div class="card"><blockquote>“Getting a 20–30% success rate is amazing. That's on par with doing it manually, and exactly what we're after.”</blockquote><b>Sean Ferres</b><p>CEO & Founder, Copy Millions Blueprint</p></div><div class="card"><blockquote>“Since implementing our new Help Desk Work Order System at our K–8 school, it has become an invaluable part of our technology infrastructure.”</blockquote><b>Lisa Polajenko</b><p>IT Director, St. Vincent Ferrer Catholic School</p></div></div></div></section>
+<section class="proc"><div class="pwrap">
+<p class="pkick">Our process</p><h2>From Discovery to <em>Deployment</em></h2>
+<p class="plead">We build custom AI solutions around your existing systems and measure their impact on your business.</p>
+<div class="pgrid"><div class="pstep"><div class="phead"><span>01</span><h3>Discover</h3><i></i></div><h4>We Understand Your Business</h4><p>We map your workflows and identify where AI could save time, reduce costs, or improve accuracy. Together, we define success.</p><ul><li>Workflow and systems assessment</li><li>AI opportunity prioritization</li><li>Data and security requirements</li><li>Feasibility and projected ROI</li></ul></div><div class="pstep"><div class="phead"><span>02</span><h3>Build</h3><i></i></div><h4>We Engineer Your Solution</h4><p>We build within your environment and compare results with your current process. Your team reviews and approves the solution before launch.</p><ul><li>Custom solution development</li><li>Integration with existing systems</li><li>Parallel testing and validation</li><li>Stakeholder review and approval</li></ul></div><div class="pstep"><div class="phead"><span>03</span><h3>Launch</h3><i></i></div><h4>We Put Your Solution to Work</h4><p>We roll out the solution in phases, train your team, and measure results against the goals we set together.</p><ul><li>Phased deployment</li><li>Team training and documentation</li><li>Performance measurement</li><li>Post-launch support</li></ul></div></div>
+<div class="pilot"><h3>Start with a <em>single workflow.</em></h3><p>In a <b>four-week pilot</b>, we’ll test one workflow with your team and measure the results against your current process.</p><a href="/contact">Explore a Pilot Engagement &rarr;</a></div>
+</div></section>
+<section id="team"><div class="wrap"><div class="center"><h2>Built by practitioners, <em>not theorists</em></h2></div>
+  <div class="team"><div class="card person"><img src="/julien-headshot.jpg" alt="Julien Gustinelli"><div><h3>Julien Gustinelli</h3><div class="small" style="margin-bottom:8px">Co-Founder & AI Engineering Lead</div><p>Google Gemini alum and former Amazon lead who set quality standards across three Gemini releases. Formerly built marketing pipelines and workflows for Agora Financial.</p></div></div><div class="card person"><img src="/eric-team.jpg" alt="Eric Park"><div><h3>Eric Park</h3><div class="small" style="margin-bottom:8px">Co-Founder & AI Product Lead</div><p>Serial entrepreneur and product leader with over a decade of experience building zero-to-one products in regulated industries. Graduate of Harvard and the University of Chicago.</p></div></div></div>
+  </div></section>
+<div class="closing"><section class="cta"><div class="wrap"><h2>Get AI into <em>production</em></h2><p>We stay in until it's live, integrated, and delivering real returns.</p><a class="btn" href="https://calendly.com/eric-lexaib2b/30min">Book a Discovery Call</a></div></section>
+<footer class="v2foot"><div class="v2fin"><a class="v2logo" href="/">Lex<span>Ai</span></a><div class="v2fcols"><a href="/case-studies">Case Studies</a><a href="/microsoft-365-azure">Microsoft 365</a><a href="/microsoft-365-crm">CRM Agents</a><a href="/claude-cowork-setup">Cowork Setup</a><a href="/claude-cowork-optimization">Cowork Costs</a><a href="/#team">Team</a></div></div><div class="v2flow"><div><div class="v2copy">© 2026 LexAi, Inc.</div><a class="v2legal" href="/privacy">Privacy Policy</a> <a class="v2legal" href="/terms" style="margin-left:28px">Terms of Use</a></div><a class="v2in" href="https://www.linkedin.com/company/lexaib2b" target="_blank" aria-label="LexAi on LinkedIn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div><script>(()=>{const align=()=>{const f=document.querySelector('footer.v2foot'),btn=document.querySelector('.v2nav .v2btn'),col=document.querySelectorAll('.v2fcols a')[3];
+f.style.paddingRight='';if(innerWidth<=600)return;const g=document.createRange();g.selectNodeContents(btn);
+f.style.paddingRight=parseFloat(getComputedStyle(f).paddingRight)+col.getBoundingClientRect().left-g.getBoundingClientRect().left+'px'};
+align();addEventListener('load',align);addEventListener('resize',align);document.fonts.ready.then(align)})()</script></footer></div>
 <script>
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-
-  hamburger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
-
-  function closeMobileMenu() {
-    mobileMenu.classList.remove('open');
-    hamburger.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  // Transparent nav on hero, solid on scroll
-  (function() {
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', function() {
-      if (window.scrollY > 50) {
-        nav.classList.add('scrolled');
-      } else {
-        nav.classList.remove('scrolled');
-      }
-    });
-  })();
-
-  // Clean URL routing — strip hash, replace with clean path, scroll to section
-  (function() {
-    const hashToPath = { services: '/services', about: '/about', team: '/team' };
-    const hash = window.location.hash.slice(1);
-    if (hashToPath[hash]) {
-      history.replaceState(null, '', hashToPath[hash]);
-      const el = document.getElementById(hash);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  })();
-</script>
-
-<script>
-(function() {
-  const canvas = document.getElementById('neural-canvas');
-  const ctx = canvas.getContext('2d');
-  const TEAL = '0,194,181';
-  const NODE_COUNT = 72;
-  const CONNECTION_DIST = 160;
-  const NODE_RADIUS = 2.2;
-  let nodes = [], W, H;
-
-  function resize() {
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
-
-  function initNodes() {
-    nodes = [];
-    for (let i = 0; i < NODE_COUNT; i++) {
-      nodes.push({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
-        pulse: Math.random() * Math.PI * 2,
-      });
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const t = performance.now() / 1000;
-    for (const n of nodes) {
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > W) n.vx *= -1;
-      if (n.y < 0 || n.y > H) n.vy *= -1;
-      n.pulse += 0.012;
-    }
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < CONNECTION_DIST) {
-          const alpha = (1 - dist / CONNECTION_DIST) * 0.35;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(${TEAL},${alpha})`; ctx.lineWidth = 0.8; ctx.stroke();
-          if (Math.random() < 0.004) {
-            const travel = ((t * 0.6 + i * 0.3) % 1);
-            const px = a.x + (b.x - a.x) * travel, py = a.y + (b.y - a.y) * travel;
-            ctx.beginPath(); ctx.arc(px, py, 1.5, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${TEAL},0.9)`; ctx.fill();
-          }
-        }
-      }
-    }
-    for (const n of nodes) {
-      const glow = 0.55 + 0.45 * Math.sin(n.pulse);
-      const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, NODE_RADIUS * 5);
-      grad.addColorStop(0, `rgba(${TEAL},${0.25 * glow})`);
-      grad.addColorStop(1, `rgba(${TEAL},0)`);
-      ctx.beginPath(); ctx.arc(n.x, n.y, NODE_RADIUS * 5, 0, Math.PI * 2);
-      ctx.fillStyle = grad; ctx.fill();
-      ctx.beginPath(); ctx.arc(n.x, n.y, NODE_RADIUS, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${TEAL},${0.6 + 0.4 * glow})`; ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', () => { resize(); initNodes(); });
-  resize(); initNodes(); draw();
-})();
-
-(function() {
-  const canvas = document.getElementById('cta-canvas');
-  const ctx = canvas.getContext('2d');
-  const TEAL = '0,194,181';
-  const NODE_COUNT = 40;
-  const CONNECTION_DIST = 140;
-  const NODE_RADIUS = 2.2;
-  let nodes = [], W, H;
-
-  function resize() {
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-  }
-
-  function initNodes() {
-    nodes = [];
-    for (let i = 0; i < NODE_COUNT; i++) {
-      nodes.push({
-        x: Math.random() * W, y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
-        pulse: Math.random() * Math.PI * 2,
-      });
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const t = performance.now() / 1000;
-    for (const n of nodes) {
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > W) n.vx *= -1;
-      if (n.y < 0 || n.y > H) n.vy *= -1;
-      n.pulse += 0.012;
-    }
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < CONNECTION_DIST) {
-          const alpha = (1 - dist / CONNECTION_DIST) * 0.35;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(${TEAL},${alpha})`; ctx.lineWidth = 0.8; ctx.stroke();
-          if (Math.random() < 0.004) {
-            const travel = ((t * 0.6 + i * 0.3) % 1);
-            const px = a.x + (b.x - a.x) * travel, py = a.y + (b.y - a.y) * travel;
-            ctx.beginPath(); ctx.arc(px, py, 1.5, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${TEAL},0.9)`; ctx.fill();
-          }
-        }
-      }
-    }
-    for (const n of nodes) {
-      const glow = 0.55 + 0.45 * Math.sin(n.pulse);
-      const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, NODE_RADIUS * 5);
-      grad.addColorStop(0, `rgba(${TEAL},${0.25 * glow})`);
-      grad.addColorStop(1, `rgba(${TEAL},0)`);
-      ctx.beginPath(); ctx.arc(n.x, n.y, NODE_RADIUS * 5, 0, Math.PI * 2);
-      ctx.fillStyle = grad; ctx.fill();
-      ctx.beginPath(); ctx.arc(n.x, n.y, NODE_RADIUS, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${TEAL},${0.6 + 0.4 * glow})`; ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-
-  window.addEventListener('resize', () => { resize(); initNodes(); });
-  resize(); initNodes(); draw();
-})();
-</script>
-
-</body>
-</html>
+const c=document.getElementById('wave'),x=c.getContext('2d');let t=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){const W=c.width=c.offsetWidth,H=c.height=c.offsetHeight;
+for(let r=0;r<14;r++)for(let i=0;i<=W;i+=14){const y=H*.72+r*11+Math.sin(i/170+t+r*.22)*46+Math.sin(i/67-t*.7)*12;x.fillStyle=`rgba(80,${170+r*4},230,${.5-r*.033})`;x.fillRect(i,y,2,2)}
+t+=.012;if(!still)requestAnimationFrame(draw)}
+draw();
+</script></body></html>
