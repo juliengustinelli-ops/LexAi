@@ -2,6 +2,15 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/microsoft-365", "destination": "/microsoft-365-azure", "permanent": true }
+    {
+      "source": "/microsoft-365",
+      "destination": "/microsoft-365-azure",
+      "permanent": true
+    },
+    {
+      "source": "/crm",
+      "destination": "/microsoft-365-crm",
+      "permanent": false
+    }
   ]
 }
