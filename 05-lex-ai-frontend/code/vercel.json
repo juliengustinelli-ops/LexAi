@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/claude-cowork-setup",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/microsoft-365",
       "destination": "/microsoft-365-azure",
       "permanent": true
